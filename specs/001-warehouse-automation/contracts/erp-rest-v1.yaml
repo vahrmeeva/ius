@@ -1,0 +1,67 @@
+openapi: 3.1.0
+info:
+  title: WMS ERP/1C Integration Contract
+  version: 1.0.0
+paths:
+  /api/v1/supply-orders/import:
+    post:
+      summary: Импорт заказа на поставку
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema: { type: string }
+      responses:
+        "202": { description: Заказ принят в обработку }
+  /api/v1/master-data/import:
+    post:
+      summary: Импорт справочников товаров и ШК
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema: { type: string }
+      responses:
+        "202": { description: Справочники приняты }
+  /api/v1/acceptance-acts:
+    post:
+      summary: Исходящий акт приёмки или расхождения
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema: { type: string }
+      responses:
+        "202": { description: Акт поставлен в исходящую очередь }
+  /api/v1/shipments:
+    post:
+      summary: Исходящая отгрузка
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema: { type: string }
+      responses:
+        "202": { description: Отгрузка поставлена в исходящую очередь }
+  /api/v1/writeoffs:
+    post:
+      summary: Исходящее списание
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema: { type: string }
+      responses:
+        "202": { description: Списание поставлено в исходящую очередь }
+
+components:
+  securitySchemes:
+    OAuth2:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: /oauth/token
+          scopes:
+            supply.read: Импорт поставок
+            mdm.read: Импорт НСИ
+            documents.write: Исходящие акты и отгрузки
