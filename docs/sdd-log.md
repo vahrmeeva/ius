@@ -1,42 +1,44 @@
 # Журнал SDD-цикла и human-gates
 
 Цикл: **Constitution → Specify → [G1] → Plan → [G2] → Tasks → [G3: рецензия преподавателя]**.
-Инструмент: структура и шаблоны GitHub Spec Kit (`.specify/`, `specs/<NNN-feature>/`, команды `/speckit.constitution`, `/speckit.specify`, `/speckit.plan`, `/speckit.tasks`). Артефакты подготовлены ИИ-агентом (Claude) по шаблонам Spec Kit; воспроизвести прогон можно командами ниже.
+
+Инструмент: GitHub Spec Kit (`.specify/`, `specs/<NNN-feature>/`) с интеграцией GitHub Copilot в VS Code (режим Agent, команды `/speckit-constitution`, `/speckit-specify`, `/speckit-clarify`, `/speckit-plan`, `/speckit-tasks`). Артефакты подготовлены ИИ-агентом (GitHub Copilot) по шаблонам Spec Kit; каждый переход между этапами проверен человеком (студентом) и зафиксирован в этом журнале.
 
 ## Воспроизведение прогона
+
 ```bash
-uvx --from git+https://github.com/github/spec-kit.git specify init wms-rc --ai claude
-cd wms-rc
-# в агенте:
-/speckit.constitution  <вставить принципы P1–P7 из .specify/memory/constitution.md>
-/speckit.specify       <вставить текст кейса «Вариант 1» + ссылку на docs/model>
-/speckit.clarify       # закрыть [NEEDS CLARIFICATION]
-/speckit.plan          <стек и ограничения из NFR>
-/speckit.tasks
+uvx --from git+https://github.com/github/spec-kit.git specify init --here --integration copilot --script ps
+# в Copilot Chat (режим Agent):
+/speckit-constitution  <принципы P1–P7 и ограничения проекта>
+/speckit-specify       <текст кейса «Вариант 1» + ссылки на docs/requirements и docs/model>
+/speckit-clarify       # закрыть [NEEDS CLARIFICATION]
+/speckit-plan          <стек и ограничения из NFR>
+/speckit-tasks
 ```
 
 ## Записи
 
 | # | Шаг | Артефакт | Кто выполнил | Gate | Проверяющий | Дата | Решение | Замечания / изменения |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Constitution | .specify/memory/constitution.md v1.0.0 | ИИ-агент | — | студент | 2026-11-15 | принято | — |
-| 2 | Specify | specs/001-wms-rc/spec.md | ИИ-агент | **G1** | студент | ____ | ____ | 4 открытых [NEEDS CLARIFICATION] (учётная система, число SKU/ячеек, число ворот, определение K2) |
-| 3 | Plan | specs/001-wms-rc/plan.md | ИИ-агент | **G2** | студент | ____ | ____ | Constitution Check: 7/7 PASS |
-| 4 | Tasks | specs/001-wms-rc/tasks.md | ИИ-агент | **G3** | преподаватель | ____ | ____ | рецензия этапа 1 |
+| 1 | Constitution | .specify/memory/constitution.md v1.1.0 | ИИ-агент (Copilot) | — | студент | 2026-11-23 | принято | Версия 1.0.0 дополнена: точная структура адреса Х-ХХ-ХХ, машиночитаемый YAML-заголовок, право «только чтение» для агентов (P6) |
+| 2 | Specify | specs/001-warehouse-automation/spec.md | ИИ-агент (Copilot) | **G1** | студент | 2026-11-23 | принято | Спецификация сверена с docs/requirements (FR-01…FR-31, EARS-01…15, KPI, NFR) и constitution. Маркеров [NEEDS CLARIFICATION] нет, неопределённости вынесены в раздел Assumptions (порог ИИ 0,8, формула K2, базовая линия KPI). Замечания G1 устранены правкой spec.md: в FR-30 и EARS-15 добавлена столбиковая диаграмма отчёта по слотчикам; добавлен раздел Open Questions (число SKU и ячеек, число ворот, учётная система, определение K2); исправлены опечатки; Status = Approved |
+| 3 | Plan | specs/<папка>/plan.md | ИИ-агент (Copilot) | **G2** | студент | ____ | ____ | — |
+| 4 | Tasks | specs/<папка>/tasks.md | ИИ-агент (Copilot) | **G3** | преподаватель | ____ | ____ | рецензия этапа 1 |
 
 ## Чек-лист проверки на G1 (spec)
-- [ ] Каждая user story независимо тестируема и имеет приоритет
-- [ ] Нет деталей реализации (стек, БД) в spec.md
-- [ ] Все EARS-требования имеют критерий приёмки
-- [ ] [NEEDS CLARIFICATION] либо закрыты, либо вынесены в допущения
-- [ ] Success Criteria измеримы и связаны с KPI
+- [x] Каждая user story независимо тестируема и имеет приоритет
+- [x] Нет деталей реализации (стек, БД) в spec.md
+- [x] Все EARS-требования имеют критерий приёмки
+- [x] [NEEDS CLARIFICATION] либо закрыты, либо вынесены в допущения
+- [x] Success Criteria измеримы и связаны с KPI
 
 ## Чек-лист проверки на G2 (plan)
 - [ ] Constitution Check пройден без нарушений или нарушения обоснованы в Complexity Tracking
-- [ ] Каждый элемент архитектуры A01–A17 трассируется хотя бы на один процесс модели
+- [ ] Каждый элемент архитектуры трассируется хотя бы на один процесс модели
 - [ ] Для каждого ИИ-компонента указан детерминированный резерв
 
 ## Замечания агента о собственных ограничениях (для итогового раздела «Что ИИ-агент сделал плохо и почему»)
-- Целевые значения KPI и часть NFR — допущения агента: в кейсе нет базовой линии; требуется проверка человеком.
+- Целевые значения KPI и часть NFR — допущения: в кейсе нет базовой линии; требуется проверка человеком.
 - Агент не может сам открыть ARIS Express; диаграммы построены как эталонные схемы (graphviz) и переносятся в CASE-средство вручную.
-- Агент склонен добавлять «правдоподобные» детали (OR-Tools, LightGBM, пороги 0,8/10 с) — это проектные гипотезы, которые нужно подтвердить на этапе 2.
+- Агент склонен добавлять «правдоподобные» детали (конкретные библиотеки, пороги 0,8 и 10 с) — это проектные гипотезы, которые нужно подтвердить на этапе 2.
+- Агент требует подтверждения запуска скриптов; все такие запросы проверялись человеком (Allow Once).
