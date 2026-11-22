@@ -1,0 +1,99 @@
+digraph G {
+ graph [fontname="DejaVu Sans", rankdir=TB, nodesep=0.35, ranksep=0.32, pad=0.3, labelloc=t, fontsize=16];
+ node [fontname="DejaVu Sans", fontsize=10];
+ edge [fontname="DejaVu Sans", fontsize=9, color="#444444", arrowsize=0.7];
+ label="П8. Подготовка сертификатов и качественных удостоверений (eEPC, to-be)";
+ e1 [shape=hexagon, style=filled, fillcolor="#F6BBD6", label="Поступили оригиналы
+сертификатов / КУ", margin="0.05,0.02"];
+ f1 [shape=box, style="rounded,filled", fillcolor="#A8DDA0", label="F8.1 Отсканировать
+документ", width=2.4];
+ n1 [shape=ellipse, style=filled, fillcolor="#FFF3A0", label="Оператор по
+сертификации"];
+ n1 -> f1 [dir=none, color="#888888"];
+ n2 [shape=note, style=filled, fillcolor="white", label="Сертификат,
+качественное
+удостоверение"];
+ n2 -> f1 [color="#888888", style=dashed];
+ n3 [shape=component, style=filled, fillcolor="#C6DBF2", label="Сканер, WMS"];
+ f1 -> n3 [dir=none, color="#888888"];
+ {rank=same; n2 n1 f1 n3}
+ n2 -> n1 [style=invis];
+ n1 -> f1 [style=invis];
+ f1 -> n3 [style=invis];
+ e2 [shape=hexagon, style=filled, fillcolor="#F6BBD6", label="Скан загружен", margin="0.05,0.02"];
+ f2 [shape=box, style="rounded,filled", fillcolor="#A8DDA0", label="F8.2 Распознать реквизиты
+и предложить привязку
+к товару", width=2.4];
+ n4 [shape=component, style=filled, fillcolor="#C6DBF2", label="ИИ-сервис
+распознавания"];
+ f2 -> n4 [dir=none, color="#888888"];
+ {rank=same; f2 n4}
+ f2 -> n4 [style=invis];
+ x1 [shape=circle, style=filled, fillcolor="#DDDDDD", label="XOR", fontsize=8, width=0.45, fixedsize=true];
+ e3 [shape=hexagon, style=filled, fillcolor="#F6BBD6", label="Предложение с
+достаточной
+уверенностью", margin="0.05,0.02"];
+ e4 [shape=hexagon, style=filled, fillcolor="#F6BBD6", label="Низкая уверенность
+или сервис
+недоступен", margin="0.05,0.02"];
+ f3 [shape=box, style="rounded,filled", fillcolor="#A8DDA0", label="F8.3 Проверить и
+подтвердить привязку", width=2.4];
+ n5 [shape=ellipse, style=filled, fillcolor="#FFF3A0", label="Оператор по
+сертификации"];
+ n5 -> f3 [dir=none, color="#888888"];
+ n6 [shape=component, style=filled, fillcolor="#C6DBF2", label="WMS"];
+ f3 -> n6 [dir=none, color="#888888"];
+ {rank=same; n5 f3 n6}
+ n5 -> f3 [style=invis];
+ f3 -> n6 [style=invis];
+ f4 [shape=box, style="rounded,filled", fillcolor="#A8DDA0", label="F8.4 Привязать
+документ вручную", width=2.4];
+ n7 [shape=ellipse, style=filled, fillcolor="#FFF3A0", label="Оператор по
+сертификации"];
+ n7 -> f4 [dir=none, color="#888888"];
+ n8 [shape=component, style=filled, fillcolor="#C6DBF2", label="WMS"];
+ f4 -> n8 [dir=none, color="#888888"];
+ {rank=same; n7 f4 n8}
+ n7 -> f4 [style=invis];
+ f4 -> n8 [style=invis];
+ x2 [shape=circle, style=filled, fillcolor="#DDDDDD", label="XOR", fontsize=8, width=0.45, fixedsize=true];
+ e5 [shape=hexagon, style=filled, fillcolor="#F6BBD6", label="Документ привязан
+к товару", margin="0.05,0.02"];
+ e6 [shape=hexagon, style=filled, fillcolor="#F6BBD6", label="Отгрузочные документы
+сформированы (П7)", margin="0.05,0.02"];
+ x3 [shape=circle, style=filled, fillcolor="#DDDDDD", label="AND", fontsize=8, width=0.45, fixedsize=true];
+ f5 [shape=box, style="rounded,filled", fillcolor="#A8DDA0", label="F8.5 Сформировать и
+распечатать комплект
+сертификатов по клиенту", width=2.4];
+ n9 [shape=ellipse, style=filled, fillcolor="#FFF3A0", label="Оператор по
+сертификации"];
+ n9 -> f5 [dir=none, color="#888888"];
+ n10 [shape=component, style=filled, fillcolor="#C6DBF2", label="WMS"];
+ f5 -> n10 [dir=none, color="#888888"];
+ n11 [shape=note, style=filled, fillcolor="white", label="Комплект
+сертификатов"];
+ f5 -> n11 [color="#888888", style=dashed];
+ {rank=same; n9 f5 n10 n11}
+ n9 -> f5 [style=invis];
+ f5 -> n10 [style=invis];
+ n10 -> n11 [style=invis];
+ e7 [shape=hexagon, style=filled, fillcolor="#F6BBD6", label="Сертификаты
+приложены к отгрузке", margin="0.05,0.02"];
+ e1 -> f1 [];
+ f1 -> e2 [];
+ e2 -> f2 [];
+ f2 -> x1 [];
+ x1 -> e3 [];
+ e3 -> f3 [];
+ f3 -> x2 [];
+ x1 -> e4 [];
+ e4 -> f4 [];
+ f4 -> x2 [];
+ x2 -> e5 [];
+ e5 -> x3 [];
+ e6 -> x3 [];
+ x3 -> f5 [];
+ f5 -> e7 [];
+ n6 -> n7 [style=invis, weight=5];
+ {rank=same; n6 n7}
+}

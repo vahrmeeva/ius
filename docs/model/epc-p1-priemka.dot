@@ -1,0 +1,107 @@
+digraph G {
+ graph [fontname="DejaVu Sans", rankdir=TB, nodesep=0.35, ranksep=0.32, pad=0.3, labelloc=t, fontsize=16];
+ node [fontname="DejaVu Sans", fontsize=10];
+ edge [fontname="DejaVu Sans", fontsize=9, color="#444444", arrowsize=0.7];
+ label="П1. Приёмка товара от поставщика (eEPC, to-be)";
+ e1 [shape=hexagon, style=filled, fillcolor="#F6BBD6", label="Машина поставщика
+прибыла на рампу", margin="0.05,0.02"];
+ f1 [shape=box, style="rounded,filled", fillcolor="#A8DDA0", label="F1.1 Зарегистрировать
+поступление по заказу
+на поставку", width=2.4];
+ n1 [shape=ellipse, style=filled, fillcolor="#FFF3A0", label="Кладовщик"];
+ n1 -> f1 [dir=none, color="#888888"];
+ n2 [shape=note, style=filled, fillcolor="white", label="Заказ на поставку,
+ТТН"];
+ n2 -> f1 [color="#888888", style=dashed];
+ n3 [shape=component, style=filled, fillcolor="#C6DBF2", label="WMS"];
+ f1 -> n3 [dir=none, color="#888888"];
+ {rank=same; n2 n1 f1 n3}
+ n2 -> n1 [style=invis];
+ n1 -> f1 [style=invis];
+ f1 -> n3 [style=invis];
+ e2 [shape=hexagon, style=filled, fillcolor="#F6BBD6", label="Поступление
+зарегистрировано", margin="0.05,0.02"];
+ f2 [shape=box, style="rounded,filled", fillcolor="#A8DDA0", label="F1.2 Пересчитать и осмотреть
+товар, скан ШК, контроль
+срока годности", width=2.4];
+ n4 [shape=ellipse, style=filled, fillcolor="#FFF3A0", label="Кладовщик"];
+ n4 -> f2 [dir=none, color="#888888"];
+ n5 [shape=component, style=filled, fillcolor="#C6DBF2", label="ТСД / WMS"];
+ f2 -> n5 [dir=none, color="#888888"];
+ {rank=same; n4 f2 n5}
+ n4 -> f2 [style=invis];
+ f2 -> n5 [style=invis];
+ x1 [shape=circle, style=filled, fillcolor="#DDDDDD", label="XOR", fontsize=8, width=0.45, fixedsize=true];
+ e3 [shape=hexagon, style=filled, fillcolor="#F6BBD6", label="Расхождений
+нет", margin="0.05,0.02"];
+ e4 [shape=hexagon, style=filled, fillcolor="#F6BBD6", label="Выявлены расхождения
+(кол-во, качество,
+срок годности)", margin="0.05,0.02"];
+ f3 [shape=box, style="rounded,filled", fillcolor="#A8DDA0", label="F1.3 Оформить акт
+расхождений и возврат
+поставщику", width=2.4];
+ n6 [shape=ellipse, style=filled, fillcolor="#FFF3A0", label="Кладовщик"];
+ n6 -> f3 [dir=none, color="#888888"];
+ n7 [shape=note, style=filled, fillcolor="white", label="Акт расхождений,
+акт возврата"];
+ f3 -> n7 [color="#888888", style=dashed];
+ {rank=same; n6 f3 n7}
+ n6 -> f3 [style=invis];
+ f3 -> n7 [style=invis];
+ e5 [shape=hexagon, style=filled, fillcolor="#F6BBD6", label="Расхождения
+оформлены", margin="0.05,0.02"];
+ x2 [shape=circle, style=filled, fillcolor="#DDDDDD", label="XOR", fontsize=8, width=0.45, fixedsize=true];
+ f4 [shape=box, style="rounded,filled", fillcolor="#A8DDA0", label="F1.4 Сформировать
+акт приёмки", width=2.4];
+ n8 [shape=ellipse, style=filled, fillcolor="#FFF3A0", label="Кладовщик"];
+ n8 -> f4 [dir=none, color="#888888"];
+ n9 [shape=note, style=filled, fillcolor="white", label="Акт приёмки
+(электронный)"];
+ f4 -> n9 [color="#888888", style=dashed];
+ {rank=same; n8 f4 n9}
+ n8 -> f4 [style=invis];
+ f4 -> n9 [style=invis];
+ e6 [shape=hexagon, style=filled, fillcolor="#F6BBD6", label="Товар
+оприходован", margin="0.05,0.02"];
+ f5 [shape=box, style="rounded,filled", fillcolor="#A8DDA0", label="F1.5 Промаркировать
+паллеты", width=2.4];
+ n10 [shape=ellipse, style=filled, fillcolor="#FFF3A0", label="Слотчик"];
+ n10 -> f5 [dir=none, color="#888888"];
+ n11 [shape=component, style=filled, fillcolor="#C6DBF2", label="WMS, принтер
+этикеток"];
+ f5 -> n11 [dir=none, color="#888888"];
+ n12 [shape=note, style=filled, fillcolor="white", label="Маркировочный лист:
+SSCC, адрес отбора,
+срок годности, кол-во
+в месте, кол-во мест"];
+ f5 -> n12 [color="#888888", style=dashed];
+ {rank=same; n10 f5 n11 n12}
+ n10 -> f5 [style=invis];
+ f5 -> n11 [style=invis];
+ n11 -> n12 [style=invis];
+ e7 [shape=hexagon, style=filled, fillcolor="#F6BBD6", label="Паллеты
+промаркированы", margin="0.05,0.02"];
+ x3 [shape=circle, style=filled, fillcolor="#DDDDDD", label="XOR", fontsize=8, width=0.45, fixedsize=true];
+ e8 [shape=hexagon, style=filled, fillcolor="#F6BBD6", label="Товар нужен для
+заказов → П3 (отбор
+из буферной зоны)", margin="0.05,0.02"];
+ e9 [shape=hexagon, style=filled, fillcolor="#F6BBD6", label="Товар к
+размещению → П2", margin="0.05,0.02"];
+ e1 -> f1 [];
+ f1 -> e2 [];
+ e2 -> f2 [];
+ f2 -> x1 [];
+ x1 -> e3 [];
+ x1 -> e4 [];
+ e4 -> f3 [];
+ f3 -> e5 [];
+ e5 -> x2 [];
+ e3 -> x2 [];
+ x2 -> f4 [];
+ f4 -> e6 [];
+ e6 -> f5 [];
+ f5 -> e7 [];
+ e7 -> x3 [];
+ x3 -> e8 [];
+ x3 -> e9 [];
+}

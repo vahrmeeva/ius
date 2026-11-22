@@ -1,0 +1,14 @@
+digraph G { graph [fontname="DejaVu Sans", label="VAD. Цепочка создания ценности РЦ (to-be)", labelloc=t, fontsize=16, pad=0.3];
+ node [fontname="DejaVu Sans", shape=cds, style=filled, fillcolor="#A8DDA0", width=2.2, height=0.85, fixedsize=true, fontsize=11];
+ edge [color="#444444", arrowsize=0.7];
+ sup [shape=box, style="rounded,filled", fillcolor="#FFF3A0", label="Поставщики", width=1.4, height=0.6, pos="0,200!"];
+ p1 [label="П1\nПриёмка товара", pos="190,200!"]; p2 [label="П2\nРазмещение и\nпополнение", pos="370,200!"];
+ p3 [label="П3\nОтбор по\nзаказам", pos="550,200!"]; p4 [label="П4\nКонтроль и\nотгрузка", pos="730,200!"];
+ cli [shape=box, style="rounded,filled", fillcolor="#FFF3A0", label="Магазины,\nоптовые клиенты", width=1.5, height=0.6, pos="920,200!"];
+ t1 [shape=plaintext, style="", fixedsize=false, label="Основные процессы", fontsize=12, pos="460,250!"];
+ t2 [shape=plaintext, style="", fixedsize=false, label="Обеспечивающие и управляющие процессы", fontsize=12, pos="460,135!"];
+ node [fillcolor="#D7EFD2", width=1.75];
+ p7 [label="П7 Ночное\nпланирование\nотгрузки", pos="100,80!"]; p8 [label="П8\nСертификация\nтоваров", pos="280,80!"];
+ p5 [label="П5\nОбработка\nбрака", pos="460,80!"]; p6 [label="П6\nИнвентаризация", pos="640,80!"]; p9 [label="П9\nОтчётность", pos="820,80!"];
+ sup->p1; p4->cli;
+}

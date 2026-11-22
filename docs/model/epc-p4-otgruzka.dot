@@ -1,0 +1,83 @@
+digraph G {
+ graph [fontname="DejaVu Sans", rankdir=TB, nodesep=0.35, ranksep=0.32, pad=0.3, labelloc=t, fontsize=16];
+ node [fontname="DejaVu Sans", fontsize=10];
+ edge [fontname="DejaVu Sans", fontsize=9, color="#444444", arrowsize=0.7];
+ label="П4. Контроль набора и отгрузка (eEPC, to-be)";
+ e1 [shape=hexagon, style=filled, fillcolor="#F6BBD6", label="Заказ набран", margin="0.05,0.02"];
+ f1 [shape=box, style="rounded,filled", fillcolor="#A8DDA0", label="F4.1 Проверить набор
+по накладной (скан)", width=2.4];
+ n1 [shape=ellipse, style=filled, fillcolor="#FFF3A0", label="Кладовщик-
+контролёр"];
+ n1 -> f1 [dir=none, color="#888888"];
+ n2 [shape=note, style=filled, fillcolor="white", label="Накладная"];
+ n2 -> f1 [color="#888888", style=dashed];
+ n3 [shape=component, style=filled, fillcolor="#C6DBF2", label="ТСД"];
+ f1 -> n3 [dir=none, color="#888888"];
+ {rank=same; n2 n1 f1 n3}
+ n2 -> n1 [style=invis];
+ n1 -> f1 [style=invis];
+ f1 -> n3 [style=invis];
+ x1 [shape=circle, style=filled, fillcolor="#DDDDDD", label="XOR", fontsize=8, width=0.45, fixedsize=true];
+ e2 [shape=hexagon, style=filled, fillcolor="#F6BBD6", label="Набор
+соответствует", margin="0.05,0.02"];
+ e3 [shape=hexagon, style=filled, fillcolor="#F6BBD6", label="Выявлено
+расхождение", margin="0.05,0.02"];
+ f2 [shape=box, style="rounded,filled", fillcolor="#A8DDA0", label="F4.2 Исправить набор", width=2.4];
+ n4 [shape=ellipse, style=filled, fillcolor="#FFF3A0", label="Наборщик"];
+ n4 -> f2 [dir=none, color="#888888"];
+ n5 [shape=component, style=filled, fillcolor="#C6DBF2", label="ТСД"];
+ f2 -> n5 [dir=none, color="#888888"];
+ {rank=same; n4 f2 n5}
+ n4 -> f2 [style=invis];
+ f2 -> n5 [style=invis];
+ e4 [shape=hexagon, style=filled, fillcolor="#F6BBD6", label="Набор исправлен", margin="0.05,0.02"];
+ f3 [shape=box, style="rounded,filled", fillcolor="#A8DDA0", label="F4.3 Погрузить в машину
+по наряду, скан
+паллет на рампе", width=2.4];
+ n6 [shape=ellipse, style=filled, fillcolor="#FFF3A0", label="Кладовщик"];
+ n6 -> f3 [dir=none, color="#888888"];
+ n7 [shape=ellipse, style=filled, fillcolor="#FFF3A0", label="Водитель
+электропогрузчика"];
+ n7 -> f3 [dir=none, color="#888888"];
+ n8 [shape=note, style=filled, fillcolor="white", label="Наряд-задание
+на погрузку"];
+ n8 -> f3 [color="#888888", style=dashed];
+ n9 [shape=component, style=filled, fillcolor="#C6DBF2", label="ТСД"];
+ f3 -> n9 [dir=none, color="#888888"];
+ {rank=same; n8 n6 n7 f3 n9}
+ n8 -> n6 [style=invis];
+ n6 -> n7 [style=invis];
+ n7 -> f3 [style=invis];
+ f3 -> n9 [style=invis];
+ e5 [shape=hexagon, style=filled, fillcolor="#F6BBD6", label="Машина
+загружена", margin="0.05,0.02"];
+ f4 [shape=box, style="rounded,filled", fillcolor="#A8DDA0", label="F4.4 Подтвердить отгрузку,
+списать остатки,
+выдать документы", width=2.4];
+ n10 [shape=ellipse, style=filled, fillcolor="#FFF3A0", label="Кладовщик"];
+ n10 -> f4 [dir=none, color="#888888"];
+ n11 [shape=component, style=filled, fillcolor="#C6DBF2", label="WMS"];
+ f4 -> n11 [dir=none, color="#888888"];
+ n12 [shape=note, style=filled, fillcolor="white", label="Накладные,
+комплект
+сертификатов"];
+ f4 -> n12 [color="#888888", style=dashed];
+ {rank=same; n10 f4 n11 n12}
+ n10 -> f4 [style=invis];
+ f4 -> n11 [style=invis];
+ n11 -> n12 [style=invis];
+ e6 [shape=hexagon, style=filled, fillcolor="#F6BBD6", label="Заказ отгружен", margin="0.05,0.02"];
+ e1 -> f1 [];
+ f1 -> x1 [];
+ x1 -> e2 [];
+ e2 -> f3 [];
+ f3 -> e5 [];
+ e5 -> f4 [];
+ f4 -> e6 [];
+ x1 -> e3 [];
+ e3 -> f2 [];
+ f2 -> e4 [];
+ e4 -> f1 [constraint=false];
+ n5 -> n8 [style=invis, weight=5];
+ {rank=same; n5 n8}
+}
