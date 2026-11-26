@@ -38,7 +38,7 @@
 - [ ] T017 Реализовать shared exception/validation map для отклонения невалидной Ledger-команды целиком в `backend/src/api/errors.py`; ссылки: FR-12, EARS-07, NFR-08, P1, P7
 - [ ] T018 Реализовать Proposal Service со состояниями proposed/approved/rejected в `backend/src/proposals/service.py`; сохранить reviewer_id/reviewed_at/rejection_reason из `data-model.md Proposal.*`; ссылки: FR-10, FR-23, FR-26, P3, P7
 - [ ] T019 Реализовать запрет Proposal Service на Ledger и модели решений с версионностью в `backend/src/proposals/guards.py` и `backend/src/proposals/models.py`; ссылки: FR-10, FR-23, FR-26, P3, P7
-- [ ] T020 Реализовать адресные справочники и валидатор формата в `backend/src/modules/topology/service.py`; адрес соответствует `data-model.md Cell.address`; tier/pallet_place/pallet_place из `data-model.md Cell.*`; ссылки: FR-07, EARS-01, EARS-02, NFR-17, P2, P7
+- [ ] T020 Реализовать адресные справочники и валидатор формата в `backend/src/modules/topology/service.py`; адрес соответствует `data-model.md Cell.address`; tier/pallet_place из `data-model.md Cell.*`; ссылки: FR-07, EARS-01, EARS-02, NFR-17, P2, P7
 - [ ] T021 Реализовать мастер-данные SKU/ячейки/ворота/сотрудника в `backend/src/modules/topology/models.py` и миграции `backend/alembic/versions/`; ссылки: FR-29, FR-07, FR-28, NFR-17, P7
 - [ ] T022 Реализовать локальную Android Room-модель и контракт offline-очереди в `android/app/offline-queue/`; поля sequence ID, payload hash и status должны соответствовать `data-model.md LedgerEntry.*`; ссылки: FR-09, NFR-07, P5, P7
 - [ ] T023 Реализовать REST-клиент синхронизации ТСД с повторным отправлением operation_id в `android/app/src/sync/SyncClient.kt`; ссылки: EARS-07, NFR-01, NFR-07, P5, P7
@@ -82,7 +82,7 @@
 - [ ] T040 [P] [US2] Добавить unit-тесты валидации Cell.address и EARS-01/EARS-02 в `backend/tests/unit/test_cell_address.py`; проверить валидные/невалидные адреса и tier 1–5/≥6; ссылки: FR-07, EARS-01, EARS-02, P2, P7
 - [ ] T041 [P] [US2] Добавить unit-тест размещения с температурой/проходом/одним SKU в `backend/tests/unit/test_putaway.py`; ссылки: FR-08, EARS-06, NFR-17, P2, P7
 - [ ] T042 [P] [US2] Добавить integration-тест чужого address/SSCC и сохранения задания в `backend/tests/integration/test_move_confirmation.py`; ссылка на EARS-07; ссылки: FR-09, EARS-07, P1, P2, P7
-- [ ] T043 [P] [US2] Добавить тест пополнения ниже min и закрытия задания выше min в `backend/tests/integration/test_replenishment.py`; ссылка на EARS-08; ссылки: FR-10, EARS-08, P4, P7
+- [ ] T043 [P] [US2] Добавить тест пополнения ниже min в `backend/tests/integration/test_replenishment.py`; проверить появление предложения в очереди слотчика ≤ 1 мин, отсутствие активного задания до approve, активацию после approve и закрытие после пополнения выше min; ссылки: FR-10, EARS-08, P3, P4, P7
 - [ ] T044 [P] [US2] Добавить Android-тест offline 500/501 и повторной синхронизации в `android/app/src/androidTest/offline/QueueTest.kt`; ссылки: NFR-07, P5, P7
 - [ ] T045 [P] [US2] Добавить тест Proposal human-gate для pop/place/compress в `backend/tests/unit/test_proposal.py`; убедиться в отсутствии прямой записи Ledger до approval; ссылки: FR-10, FR-11, P3, P7
 
@@ -91,8 +91,8 @@
 - [ ] T046 [P] [US2] Реализовать модели `Pallet`, `Cell`, `Task`, `Replenishment` в `backend/src/modules/topology/models.py` и `backend/src/modules/putaway/models.py`; явно соблюдать поля `data-model.md Pallet.*`, `Cell.*`, `Task.*`, `Replenishment.*`; ссылки: FR-08, FR-09, EARS-01, EARS-02, P7
 - [ ] T047 [US2] Реализовать детерминированный выбор ячейки хранения в `backend/src/modules/putaway/address_service.py`; соблюдать `Cell.address`, `Cell.aisle`, `Cell.tier`, `Pallet.sku_id`, `Pallet.quantity`; ссылки: FR-08, EARS-06, NFR-17, P2, P7
 - [ ] T048 [US2] Реализовать подтверждение перемещения через Match address/SSCC и MoveConfirmed в `backend/src/modules/putaway/service.py`; ссылки: FR-09, EARS-07, P1, P2, P7
-- [ ] T049 [US2] Реализовать резерв пополнения min/max в `backend/src/modules/putaway/replenishment.py`; `Replenishment.min_level`, `Replenishment.fallback_rule`, `Replenishment.task_id`; ссылки: FR-10, EARS-08, P4, P7
-- [ ] T050 [US2] Реализовать назначение/активацию задания закреплённому слотчику в `backend/src/modules/putaway/task_service.py`; состояния и rejection_reason по `data-model.md Task.*`; ссылки: FR-10, FR-28, EARS-08, P3, P7
+- [ ] T049 [US2] Реализовать расчёт min/max и прогноза и создание предложения пополнения со статусом `proposed` в очереди закреплённого слотчика в `backend/src/modules/putaway/replenishment.py`; активное задание до одобрения не создавать; ссылки: FR-10, EARS-08, P3, P4, P7
+- [ ] T050 [US2] Реализовать одобрение предложения слотчиком и создание/активацию задания только после статуса `approved` в `backend/src/modules/putaway/task_service.py`; состояния и rejection_reason по `data-model.md Task.*`; ссылки: FR-10, FR-28, EARS-08, P3, P7
 - [ ] T051 [US2] Реализовать предложение компрессирования с human-gate в `backend/src/modules/putaway/compression_service.py`; черновик сохраняется как Proposal и approval создаёт отдельное Task/MoveConfirmed; ссылки: FR-11, P3, P1, P7
 - [ ] T052 [US2] Реализовать Android scan-first экран перемещения в `android/app/src/features/putaway/MoveConfirmationScreen.kt`; ручной ввод только при полном праве и причине; ссылки: FR-09, FR-31, NFR-13, P2, P7
 - [ ] T053 [US2] Реализовать Android offline-очередь до 500 операций с sequence/payload hash/status в `android/app/offline-queue/QueueManager.kt`; 501-я операция отклоняется локально; ссылки: NFR-07, P5, P7
@@ -170,6 +170,7 @@
 - [ ] T092 [P] [US5] Добавить unit-тесты девяти отчётных расчётов в `backend/tests/unit/test_reports.py`; включая столбиковую диаграмму среднего процента отгрузок слотчикам; ссылки: FR-30, EARS-15, NFR-03, P7
 - [ ] T093 [P] [US5] Добавить performance-тест девяти месячных отчётов ≤30 с в `backend/tests/integration/test_report_performance.py`; ссылки: EARS-15, NFR-03, P7
 - [ ] T094 [P] [US5] Добавить тест CSV/XLSX загрузки и объединения операционных данных в `backend/tests/integration/test_report_sources.py`; ссылки: FR-30, NFR-12, P7
+- [ ] T125 [P] [US5] Добавить integration-тест закрепления участка за слотчиком и выхода по смене в `backend/tests/integration/test_staff_assignments.py`; проверить успешную запись уполномоченным руководителем, отказ пользователю без права, наличие планового/фактического выхода и запись автора/времени; ссылки: FR-28, FR-31, NFR-09, P6, P7
 
 ### Implementation for User Story 5
 
@@ -183,6 +184,7 @@
 - [ ] T102 [US5] Реализовать REST endpoints отчётности и скачать отчёт в `backend/src/api/reporting.py`; ссылки: FR-30, EARS-15, NFR-03, P6, P7
 - [ ] T103 [US5] Реализовать MCP get_report/get_audit_events через read-only инструменты в `backend/src/api/mcp_tools.py`; ссылки: FR-30, FR-31, P6, P7
 - [ ] T104 [US5] Реализовать импорт employee shifts/attendance и расчёт K17 в `backend/src/modules/reporting/shift_service.py`; поля `EmployeeShift.*`; ссылки: FR-28, FR-30, P7
+- [ ] T126 [US5] Реализовать закрепление участков за слотчиками и учёт планового/фактического выхода по сменам в `backend/src/modules/topology/staff_assignments.py`; проверять права на создание/изменение и журналировать автора и время; ссылки: FR-28, FR-31, NFR-09, P6, P7
 
 ## Phase 8: ERP/1С REST Contract and Cross-System Integration
 
@@ -200,8 +202,8 @@
 
 ## Phase 10: Polish & Cross-Cutting Concerns
 
-- [ ] T113 [P] Добавить нагрузочные тесты 100 сессий и p95/p99 ТСД в `backend/tests/integration/test_performance.py`; ссылки: NFR-01, NFR-04, P5, P7
-- [ ] T114 [P] Провести performance-тест ночного пакета/плана/отчёта в `backend/tests/integration/test_sla.py`; проверить NFR-02/NFR-03/EARS-11/12/15; ссылки: NFR-02, NFR-03, EARS-11, EARS-12, EARS-15, P7
+- [ ] T113 [P] Добавить нагрузочный тест 140 одновременных сессий (40% запаса к 100) при профиле данных 1,95× измеренной базы (25% годового сложного роста за 3 года); проверить p95/p99 ТСД по NFR-01 в `backend/tests/integration/test_performance.py`; ссылки: NFR-01, NFR-04, P5, P7
+- [ ] T114 [P] Провести performance-тест ночного пакета/плана/отчёта в `backend/tests/integration/test_sla.py`; проверить NFR-02/NFR-03/EARS-11/12/15 и сквозное время ≤ 2 часов от закрытия приёма заказов до выдачи нарядов по SC-009; ссылки: NFR-02, NFR-03, EARS-11, EARS-12, EARS-15, SC-009, P7
 - [ ] T115 [P] Провести восстановление PostgreSQL и verify RPO/RTO/идемпотентный replay в `backend/tests/integration/test_recovery.py`; ссылки: NFR-06, P5, P7
 - [ ] T116 Проверить audit/IAM 152-ФЗ и 3-летний срок хранения в `backend/tests/integration/test_security.py`; ссылки: FR-31, NFR-09, NFR-10, NFR-16, P6, P7
 - [ ] T117 [P] Проверить offline-очередь, 500/501 и повтор sync на Android в `android/app/src/androidTest/offline/`; ссылки: NFR-07, P5, P7
@@ -212,6 +214,7 @@
 - [ ] T122 Проверить точность остатков и отсутствие direct UPDATE вне Ledger в `backend/tests/integration/test_ledger_integrity.py`; ссылки: FR-12, FR-21, NFR-08, P1, P7
 - [ ] T123 [P] Обновить эксплуатационную документацию и безостановочное обновление в `docs/operations.md`; ссылки: NFR-05, NFR-06, P5, P7
 - [ ] T124 Провести финальную MCP read-only проверку и capability audit в `backend/tests/contract/test_mcp_contract.py`; ссылки: P6, FR-31, NFR-09, P7
+- [ ] T127 [P] Проверить освоение нового сотрудником ролевого сценария на ТСД в пределах одной смены обучения; критерий приёмки: после обучения не дольше одной смены сотрудник самостоятельно выполняет все критические шаги сценария своей роли без критических ошибок; зафиксировать длительность и результат в `backend/tests/integration/test_tsd_training_acceptance.py`; ссылки: NFR-14, P7
 
 ---
 
