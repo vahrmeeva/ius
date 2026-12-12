@@ -1,0 +1,21 @@
+digraph G { rankdir=TB; fontname="DejaVu Sans"; compound=true; node[fontname="DejaVu Sans",fontsize=10,shape=box,style="rounded,filled",fillcolor="#fbfcfb",color="#13222b"]; edge[fontname="DejaVu Sans",fontsize=9,color="#44545c"];
+ labelloc=t; label="D2. Функциональная архитектура: элементы A01–A19 и их связь с процессами П1–П9"; fontsize=13;
+ subgraph cluster_ui{label="Каналы";style=filled;fillcolor="#eef3fb";color="#9db6dc";
+  a16[label="A16 Android ТСД\nscan-first, offline\nП1–П6"];arm[label="АРМ (web)\nслотчик, диспетчер,\nоператор, руководитель\nП2, П7–П9"];}
+ subgraph cluster_biz{label="Прикладные модули (бизнес-логика)";style=filled;fillcolor="#f1f6ef";color="#a8c8a0";
+  a02[label="A02 Inbound\nП1"];a03[label="A03 Putaway/Replenishment\nП2"];a04[label="A04 Picking\nП3"];a05[label="A05 Shipping Control\nП4"];
+  a06[label="A06 Defect & Rework\nП5"];a07[label="A07 Inventory & Cycle Count\nП6"];a08[label="A08 Dock Planner\n(детерминированный) П7"];
+  a09[label="A09 Docs & Print\nП1, П7, П8"];a12[label="A12 Reporting\nП9"];a01[label="A01 Topology & MDM\nП2, П7, П9"];}
+ subgraph cluster_ai{label="Контур ИИ: «предлагает»";style=filled;fillcolor="#f3eefb";color="#c5b3e6";
+  a10[label="A10 AI-Certificate\nП8"];a11[label="A11 AI-Forecast\nП2"];a19[label="A19 Агент пополнения\n(в harness) П2"];a18[label="A18 MCP Gateway + Harness\nallow-list, guardrails,\nsandbox, журнал tool-calls"];}
+ subgraph cluster_core{label="Ядро доверия";style=filled;fillcolor="#fdf6e3";color="#e0c97a";
+  a17[label="A17 Proposal Service\nproposed → approved|rejected\nhuman-gate (P3)"];a14[label="A14 Inventory Ledger\natomic + idempotent (P1)"];a15[label="A15 Audit, IAM & Secrets\nроли, hash-журнал"];}
+ a13[label="A13 ERP/1С Integration\nREST /api/v1, outbox",fillcolor="#fff2cc"];
+ db[label="PostgreSQL\n(+ объектное хранилище сканов)",shape=cylinder,fillcolor="#e6e6e6"];
+ a16->a02;a16->a03;a16->a04;a16->a05;a16->a07;arm->a03;arm->a08;arm->a10;arm->a12;arm->a17;
+ a02->a14;a03->a14;a04->a14;a05->a14;a06->a14;a07->a14;
+ a10->a17[style=dashed,label="proposal"];a11->a17[style=dashed];a08->a17[style=dashed];a19->a18[style=dashed];a18->a17[style=dashed,label="create_proposal\n(MCP)"];
+ a17->a03[label="approved → задание",color="#1b7f4b"];
+ a14->db;a17->db;a15->db;a02->a13;a05->a13;a06->a13;a12->a13;a09->a02[dir=none,style=dotted];
+ a15->a14[style=dotted,label="аудит",dir=none];
+}

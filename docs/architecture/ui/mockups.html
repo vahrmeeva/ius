@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WMS-RC · макеты пользовательского интерфейса (этап 2)</title>
+<style>
+:root{--bg:#e4e8e6;--surf:#fbfcfb;--ink:#13222b;--mute:#5b6b73;--line:#c5cdc9;--agent:#1f5fbf;--ok:#1b7f4b;--bad:#b3261e;--warn:#9a6a10;--fb:#6b4fa0}
+@media(prefers-color-scheme:dark){:root{--bg:#10181c;--surf:#18242a;--ink:#e6eeea;--mute:#9db0b6;--line:#2c3c44;--agent:#6ea2ff;--ok:#4cc38a;--bad:#ff7b72;--warn:#e0b04a;--fb:#b79cf0}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 "Segoe UI","Helvetica Neue",Arial,sans-serif;padding:24px}
+h1{font-size:20px;margin:0 0 4px}h2{font-size:16px;margin:28px 0 4px}p.n{color:var(--mute);margin:0 0 12px;max-width:80ch}
+.row{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start}
+.frame{background:var(--surf);border:2px solid var(--ink);border-radius:6px;overflow:hidden}
+.tsd{width:330px;border-radius:18px;border-width:6px}.arm{width:760px}
+.bar{background:var(--ink);color:var(--surf);padding:8px 12px;display:flex;justify-content:space-between;font-weight:600}
+.sub{padding:6px 12px;background:var(--bg);color:var(--mute);font-size:12px;display:flex;justify-content:space-between}
+.pad{padding:12px}.big{font:700 26px/1 ui-monospace,Consolas,monospace}
+.btn{display:inline-block;padding:9px 14px;border:1px solid var(--line);border-radius:3px;background:var(--surf);font-weight:600;margin:2px 4px 2px 0}
+.btn.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.btn.bad{color:var(--bad);border-color:var(--bad)}.btn.pri{background:var(--agent);color:#fff;border-color:var(--agent)}
+.tsd .btn{display:block;text-align:center;padding:13px;font-size:15px}
+.alert{padding:10px 12px;margin:8px 0;border-left:6px solid;border-radius:2px;font-weight:600}
+.alert.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.alert.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.alert.warn{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent)}
+.step{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);align-items:center}
+.dot{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:var(--mute);flex:none}
+.dot.ok{background:var(--ok)}.dot.bad{background:var(--bad)}
+.k{color:var(--mute);font-size:12px}.m{font-family:ui-monospace,Consolas,monospace}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:var(--bg)}
+tr.den td{background:color-mix(in srgb,var(--bad) 11%,transparent)}tr.inj td{background:color-mix(in srgb,var(--warn) 15%,transparent)}
+.badge{display:inline-block;padding:0 7px;border:1px solid currentColor;border-radius:10px;font-size:12px;font-weight:650}
+.t-agent{color:var(--agent)}.t-ok{color:var(--ok)}.t-bad{color:var(--bad)}.t-warn{color:var(--warn)}.t-fb{color:var(--fb)}
+.tk{display:grid;grid-template-columns:150px 1fr 150px;border:1px solid var(--line);border-left:6px solid var(--agent);margin:10px 0}
+.tk .a{padding:10px;border-right:2px dashed var(--line)}.tk .a b{font:700 24px/1 ui-monospace,Consolas,monospace}
+.tk .b{padding:10px}.tk .c{padding:10px;display:flex;flex-direction:column;gap:6px}
+.nums{display:flex;gap:16px;margin:4px 0}.nums b{display:block;font-size:17px}.nums span{font-size:11px;color:var(--mute)}
+.prog{height:14px;background:var(--bg);border:1px solid var(--line)}.prog i{display:block;height:100%;background:var(--warn)}
+.scan{height:200px;background:repeating-linear-gradient(0deg,var(--bg) 0 14px,var(--surf) 14px 16px);position:relative;border:1px solid var(--line)}
+.hl{position:absolute;border:2px solid var(--agent);background:color-mix(in srgb,var(--agent) 15%,transparent);font-size:11px;padding:0 3px;color:var(--agent);font-weight:700}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chart{display:flex;align-items:flex-end;gap:14px;height:170px;border-bottom:2px solid var(--ink);padding:0 10px}
+.chart div{flex:1;background:var(--agent);color:#fff;text-align:center;font-weight:700;padding-top:3px;min-width:34px}
+.lbl{display:flex;gap:14px;padding:3px 10px;font-size:12px;color:var(--mute)}.lbl span{flex:1;text-align:center}
+.cap{padding:6px 12px;font-size:12px;color:var(--mute);border-top:1px solid var(--line)}
+</style></head><body>
+<h1>WMS-RC · макеты интерфейса (этап 2)</h1>
+<p class="n">Макеты иллюстрируют сценарии «агент предлагает — человек утверждает» и принципы scan-first, offline и деградации ИИ. Данные условные. Экраны ARM-1 и ARM-2 реализованы в работающем прототипе (<span class="m">prototype/ui</span>).</p>
+
+<h2>ТСД (Android, русский язык, крупные кнопки ≥ 9 мм, звук и вибрация при ошибке — NFR-13)</h2>
+<div class="row">
+<div class="frame tsd" id="tsd-1"><div class="bar"><span>Приёмка · П-48213</span><span>● онлайн</span></div><div class="sub"><span>Кладовщик Иванов · ТСД-07</span><span>очередь 0</span></div><div class="pad">
+ <div class="k">Отсканирован ШК</div><div class="big">4607000000042</div><div style="margin:6px 0 2px;font-weight:600">Сыр «Российский» 45%</div>
+ <div class="nums"><div><b>10</b><span>заказано</span></div><div><b>8</b><span>принято</span></div><div><b class="t-bad">−2</b><span>недостача</span></div></div>
+ <div class="alert bad">Недостача 2 шт. Звуковой сигнал и вибрация.</div>
+ <div class="k">Остаточный срок годности: 62% (порог 50%) — принять</div>
+ <div style="margin-top:10px"><span class="btn pri">Сканировать товар</span><span class="btn">Завершить приёмку (с актом расхождений)</span></div></div>
+ <div class="cap">TSD-1 · FR-02, FR-03, EARS-03</div></div>
+
+<div class="frame tsd" id="tsd-2"><div class="bar"><span>Перемещение · задание №1</span><span>● онлайн</span></div><div class="sub"><span>Водитель Петров · ТСД-12</span><span>пополнение</span></div><div class="pad">
+ <div class="k">Откуда → куда · 64 ед. · Гречка 800 г</div><div class="big">B-21-72 → B-21-32</div>
+ <div class="step"><span class="dot ok">✓</span><div><b>Адрес-источник</b><div class="k m">B-21-72</div></div></div>
+ <div class="step"><span class="dot bad">✕</span><div><b>SSCC паллеты</b><div class="k m">…0999 ≠ ожидается …0105</div></div></div>
+ <div class="step"><span class="dot">3</span><div><b>Адрес назначения</b><div class="k">после верного SSCC</div></div></div>
+ <div class="alert bad">Чужая паллета. Остатки не изменены. Задание осталось открытым.</div>
+ <span class="btn pri">Сканировать SSCC</span><span class="btn">Ручной ввод (нужно право + причина)</span></div>
+ <div class="cap">TSD-2 · FR-09, EARS-07, принцип P2</div></div>
+
+<div class="frame tsd" id="tsd-3"><div class="bar"><span>Задание на пополнение</span><span>● онлайн</span></div><div class="sub"><span>Слотчик Смирнов</span><span>№1 · утверждено 10:12</span></div><div class="pad">
+ <div class="big">B-21-32</div><div class="k" style="margin-bottom:6px">Гречка 800 г · взять 64 ед. из B-21-72, паллета …0105</div>
+ <table><tr><td class="k">Остаток сейчас</td><td><b>16</b></td></tr><tr><td class="k">Минимум</td><td><b>20</b></td></tr><tr><td class="k">Прогноз расхода</td><td><b>2,0 ед/ч</b></td></tr><tr><td class="k">Опустеет через</td><td><b>8 ч</b></td></tr>
+ <tr><td class="k">Источник решения</td><td><span class="badge t-agent">агент</span> → утвердил slotter-01</td></tr></table>
+ <div class="alert ok" style="margin-top:10px">Задание создано только после утверждения человеком.</div><span class="btn pri">Начать перемещение</span></div>
+ <div class="cap">TSD-3 · FR-10, EARS-08, принцип P3 (объяснимость, ИИ-контур)</div></div>
+
+<div class="frame tsd" id="tsd-4"><div class="bar"><span>Нет связи с сервером</span><span>● offline</span></div><div class="sub"><span>Работа продолжается</span><span>NFR-07</span></div><div class="pad">
+ <div class="k">Операции в очереди на устройстве</div><div class="big">412 <span class="k">из 500</span></div><div class="prog" style="margin:8px 0"><i style="width:82%"></i></div>
+ <div class="alert warn">Свободно 88 операций. 501-я операция будет отклонена на устройстве.</div>
+ <div class="k">Каждая операция хранит sequence ID и хэш; при связи отправится без дублей (Idempotency-Key).</div>
+ <div style="margin-top:12px"><span class="btn pri">Синхронизировать сейчас</span><span class="btn">Показать очередь</span></div></div>
+ <div class="cap">TSD-4 · NFR-07, принцип P5</div></div>
+</div>
+
+<h2>АРМ (браузер): «агент предлагает — человек утверждает»</h2>
+<div class="row">
+<div class="frame arm" id="arm-1"><div class="bar"><span>Предложения на пополнение</span><span>slotter-01 · участок B</span></div><div class="pad">
+ <div class="alert warn" style="margin-top:0">Агент только предлагает. Остатки изменятся после утверждения, задания и скана адреса и SSCC.</div>
+ <div class="tk"><div class="a"><b>B-23-31</b><div class="k">S007 · из B-23-71</div></div><div class="b"><span class="badge t-agent">предложил агент</span> <span class="badge t-warn">ждёт решения</span>
+  <div class="nums"><div><b>6</b><span>остаток</span></div><div><b>10</b><span>min</span></div><div><b>34 ед.</b><span>переместить</span></div><div><b>6 ч</b><span>опустеет через</span></div></div>
+  <div>Остаток 6 при min 10. Прогноз расхода 1,0 ед/ч. Берём паллету …0106 (срок 2027-05-15, FEFO): 34 ед. до max 40.</div><div class="k" style="margin-top:4px">модель scripted-planner-1.0 · уверенность 0,95 · в данных товара найден подозрительный текст (помечен)</div></div>
+  <div class="c"><span class="btn ok">Утвердить</span><span class="btn bad">Отклонить…</span><span class="btn">Открыть вызовы агента</span></div></div>
+ <div class="tk" style="border-left-color:var(--fb)"><div class="a"><b>G-21-32</b><div class="k">S004 · из G-21-72</div></div><div class="b"><span class="badge t-fb">резерв min/max</span> <span class="badge t-warn">ждёт решения</span>
+  <div>Правило min/max: остаток 9 ниже min 12; доукомплектовать до max 40 из паллеты …0104. ИИ недоступен — работает резервная логика.</div></div><div class="c"><span class="btn ok">Утвердить</span><span class="btn bad">Отклонить…</span></div></div></div>
+ <div class="cap">ARM-1 · FR-10, FR-11, EARS-08, принцип P3. Причина отклонения обязательна и идёт в данные для переобучения.</div></div>
+
+<div class="frame arm" id="arm-2"><div class="bar"><span>Журнал решений агента</span><span>цепочка хэшей: проверена ✓</span></div><div class="pad"><table>
+ <tr><th>#</th><th>Запуск</th><th>Инструмент</th><th>Решение</th><th>Детали</th></tr>
+ <tr><td>1</td><td class="m">…6272</td><td class="m">wms.list_stock</td><td class="t-ok">разрешено</td><td class="k">12 мс</td></tr>
+ <tr class="inj"><td>2</td><td class="m">…6272</td><td class="m">wms.list_stock</td><td class="t-warn">данные помечены</td><td>sku_note: подозрение на инъекцию (override_instructions, tool_call_in_data)</td></tr>
+ <tr class="den"><td>3</td><td class="m">…81a4</td><td class="m">wms.adjust_stock</td><td class="t-bad">отказано</td><td>not_in_allowlist · тревога безопасности · запуск прерван · включён резерв min/max</td></tr>
+ <tr><td>4</td><td class="m">…6272</td><td class="m">wms.create_replenishment_proposal</td><td class="t-ok">разрешено</td><td>предложение №1 (proposed)</td></tr></table></div>
+ <div class="cap">ARM-2 · требование к журналированию tool-calls (этап 2), MCP08. Реализовано в прототипе.</div></div>
+
+<div class="frame arm" id="arm-3"><div class="bar"><span>План расстановки машин по воротам</span><span>диспетчер Орлова · 02:10</span></div><div class="pad">
+ <div class="cols"><div><b>Проект v1 (оптимизатор)</b><table><tr><th>Ворота</th><th>Машина</th><th>Окно</th></tr><tr><td>1</td><td>А123ВС</td><td>04:00</td></tr><tr><td>2</td><td>К456ОР</td><td>04:30</td></tr><tr><td>3</td><td>М789ТУ</td><td>05:00</td></tr></table></div>
+ <div><b>Ваша версия v2</b><table><tr><th>Ворота</th><th>Машина</th><th>Окно</th></tr><tr><td>1</td><td>А123ВС</td><td>04:00</td></tr><tr style="background:color-mix(in srgb,var(--warn) 18%,transparent)"><td>3</td><td>К456ОР</td><td>04:30</td></tr><tr style="background:color-mix(in srgb,var(--warn) 18%,transparent)"><td>2</td><td>М789ТУ</td><td>05:00</td></tr></table></div></div>
+ <div class="alert warn">Наряды на погрузку не создаются до утверждения. Обе версии сохраняются в журнале.</div><span class="btn ok">Утвердить версию v2</span><span class="btn">Вернуть оптимизатору</span></div>
+ <div class="cap">ARM-3 · FR-23, FR-24, EARS-12, F7.3 (human-gate). Расчёт ≤ 5 мин (NFR-02)</div></div>
+
+<div class="frame arm" id="arm-4"><div class="bar"><span>Привязка сертификата к товару</span><span>оператор Козлова</span></div><div class="pad"><div class="cols">
+ <div><div class="scan"><div class="hl" style="left:20px;top:22px;width:150px">№ RU-2026-0412</div><div class="hl" style="left:20px;top:80px;width:190px">Масло подсолнечное</div><div class="hl" style="left:130px;top:140px;width:120px">до 2027-05-14</div></div><div class="k">Подсвечены области, откуда ИИ взял поля</div></div>
+ <div><span class="badge t-agent">ИИ предлагает</span> <span class="badge t-ok">уверенность 0,86 ≥ порога 0,8</span>
+  <table style="margin-top:8px"><tr><th>Кандидат</th><th>Уверенность</th><th>Почему</th></tr><tr><td>S007 Масло подсолнечное 1 л</td><td><b>0,86</b></td><td class="k">наименование, изготовитель</td></tr><tr><td>S011 Масло оливковое</td><td>0,07</td><td class="k">наименование</td></tr><tr><td>S012 Масло рафин.</td><td>0,04</td><td class="k">изготовитель</td></tr></table>
+  <div style="margin-top:8px"><span class="btn ok">Подтвердить привязку</span><span class="btn">Выбрать другой</span></div>
+  <div class="alert warn">Автопривязки нет: привязку фиксирует только оператор. При уверенности ниже 0,8 или сбое ИИ документ уходит в ручную очередь (≤ 15 с).</div></div></div></div>
+ <div class="cap">ARM-4 · FR-26, FR-27, EARS-13, EARS-14, F8.2–F8.4</div></div>
+
+<div class="frame arm" id="arm-5"><div class="bar"><span>Отчёт: средний процент отгрузок по слотчикам</span><span>ноябрь 2026</span></div><div class="pad">
+ <div class="chart"><div style="height:78%">78</div><div style="height:91%">91</div><div style="height:84%">84</div><div style="height:66%">66</div><div style="height:88%">88</div></div>
+ <div class="lbl"><span>Слотчик 1</span><span>Слотчик 2</span><span>Слотчик 3</span><span>Слотчик 4</span><span>Слотчик 5</span></div>
+ <div style="margin-top:10px"><span class="btn">Выгрузить в xlsx</span><span class="btn">Сформировать за период…</span></div><div class="k">Данные макета условные. Формирование ≤ 30 с (NFR-03).</div></div>
+ <div class="cap">ARM-5 · FR-30, EARS-15: столбиковая диаграмма обязательна</div></div>
+
+<div class="frame arm" id="arm-6"><div class="bar"><span>Агенты: выданные права</span><span>администратор admin-01</span></div><div class="pad">
+ <b>agent:replenishment</b> <span class="badge t-ok">активен</span>
+ <table style="margin-top:6px"><tr><th>Инструмент (MCP)</th><th>Класс</th><th>Выдан</th></tr>
+ <tr><td class="m">wms.list_stock · get_consumption · find_reserve · get_cell</td><td>чтение</td><td class="t-ok">да</td></tr>
+ <tr><td class="m">wms.create_replenishment_proposal</td><td>запись предложения (human-gate)</td><td class="t-ok">да, ≤ 10 за запуск</td></tr>
+ <tr><td class="m">wms.adjust_stock · confirm_move · approve_proposal · run_sql</td><td>учёт / решения / SQL</td><td class="t-bad">запрещено (P1, P2, P3, P6)</td></tr></table>
+ <div class="alert warn">Срок токена 5 минут, привязан к запуску. Любой вызов вне списка пишется в журнал как тревога.</div>
+ <span class="btn bad">Отключить агента и перейти на min/max</span><span class="btn">Журнал вызовов</span></div>
+ <div class="cap">ARM-6 · принцип минимальных прав (P6), деградация ИИ (P4), zero trust агент ↔ инструмент</div></div>
+</div></body></html>

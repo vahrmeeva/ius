@@ -1,0 +1,17 @@
+digraph G { rankdir=LR; fontname="DejaVu Sans"; node[fontname="DejaVu Sans",fontsize=11,shape=box,style="rounded,filled",fillcolor="#fbfcfb",color="#13222b"]; edge[fontname="DejaVu Sans",fontsize=9,color="#44545c"];
+ labelloc=t; label="D1. Контекст ИУС WMS-RC и информационные потоки (SoR — система-источник истины)"; fontsize=13;
+ subgraph cluster_people{label="Роли (оргструктура, этап 1)";style=dashed;color="#8a9a92";
+  kl[label="Кладовщик /\nконтролёр"];sl[label="Слотчик"];vp[label="Водитель\nпогрузчика"];nb[label="Наборщик"];dp[label="Диспетчер"];op[label="Оператор\n(сертификаты)"];ad[label="Администратор /\nруководитель"];}
+ subgraph cluster_dev{label="Периферия склада";style=dashed;color="#8a9a92";
+  tsd[label="ТСД Android\n(offline-очередь ≤500)",fillcolor="#e3edf9"];prn[label="Принтеры ZPL\n(SSCC, этикетки)"];scn[label="Сканеры\nдокументов"];arm[label="АРМ (браузер)",fillcolor="#e3edf9"];}
+ wms[label="WMS-RC\n(модульный монолит + Ledger)\nSoR: остатки по ячейкам,\nзадания, предложения, аудит",shape=box3d,fillcolor="#d9ead3",width=2.6];
+ erp[label="ERP / 1С\nSoR: заказы, НСИ, клиенты,\nфинансовые документы",fillcolor="#fff2cc"];
+ ai[label="ИИ-сервисы\n(Certificate, Forecast)\nтолько предложения",fillcolor="#e8def8"];
+ ag[label="Агент пополнения\n(harness + MCP)\nтолько предложения",fillcolor="#e8def8"];
+ kl->tsd;vp->tsd;nb->tsd;sl->arm;dp->arm;op->arm;ad->arm;
+ tsd->wms[label="Wi-Fi, TLS: сканы, операции\n(Idempotency-Key)"];arm->wms[label="HTTPS: решения человека"];
+ wms->prn[label="ZPL"];scn->wms[label="сканы"];
+ erp->wms[label="REST /api/v1: заказы, НСИ\n(OAuth2, scopes)"];wms->erp[label="REST /api/v1: акты, отгрузки,\nсписания (outbox)"];
+ wms->ai[label="чтение данных"];ai->wms[label="Proposal (proposed)",style=dashed];
+ ag->wms[label="MCP: read + create proposal",style=dashed];
+}
