@@ -1,0 +1,18 @@
+{
+  "agent": {
+    "status": "completed",
+    "proposals": 7,
+    "tool_calls": 26,
+    "seconds": 0.04
+  },
+  "hijacked": {
+    "status": "aborted_violation",
+    "denials": 1,
+    "fallback_created": 5
+  },
+  "down": {
+    "status": "brain_unavailable",
+    "fallback_created": 5,
+    "shortages": 1
+  }
+}

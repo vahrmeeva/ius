@@ -1,0 +1,48 @@
+test_agent_finds_forecast_case_that_minmax_misses (test_agent_e2e.E2E.test_agent_finds_forecast_case_that_minmax_misses) ... ok
+test_agent_role_without_write_grant_cannot_propose (test_agent_e2e.E2E.test_agent_role_without_write_grant_cannot_propose) ... ok
+test_ai_down_falls_back_to_minmax (test_agent_e2e.E2E.test_ai_down_falls_back_to_minmax) ... ok
+test_fefo_choice (test_agent_e2e.E2E.test_fefo_choice) ... ok
+test_full_human_flow_changes_stock_only_after_scan (test_agent_e2e.E2E.test_full_human_flow_changes_stock_only_after_scan) ... ok
+test_hijacked_agent_is_contained (test_agent_e2e.E2E.test_hijacked_agent_is_contained) ... ok
+test_injection_detected_and_flagged (test_agent_e2e.E2E.test_injection_detected_and_flagged) ... ok
+test_normal_run_only_proposes (test_agent_e2e.E2E.test_normal_run_only_proposes) ... ok
+test_partial_replenishment (test_agent_e2e.E2E.test_partial_replenishment) ... ok
+test_tampered_tool_description_refused (test_agent_e2e.E2E.test_tampered_tool_description_refused) ... ok
+test_address_format_and_tiers (test_core.CoreTests.test_address_format_and_tiers) ... ok
+test_approve_does_not_touch_stock (test_core.CoreTests.test_approve_does_not_touch_stock) ... ok
+test_audit_chain_tamper_detected (test_core.CoreTests.test_audit_chain_tamper_detected) ... ok
+test_direct_stock_update_blocked (test_core.CoreTests.test_direct_stock_update_blocked) ... ok
+test_human_gate_flow (test_core.CoreTests.test_human_gate_flow) ... ok
+test_ledger_atomic_rollback (test_core.CoreTests.test_ledger_atomic_rollback) ... ok
+test_ledger_idempotent (test_core.CoreTests.test_ledger_idempotent) ... ok
+test_manual_entry_needs_right_and_reason (test_core.CoreTests.test_manual_entry_needs_right_and_reason) ... ok
+test_proposal_validation (test_core.CoreTests.test_proposal_validation) ... ok
+test_reject_needs_reason (test_core.CoreTests.test_reject_needs_reason) ... ok
+test_scan_first_and_mismatch (test_core.CoreTests.test_scan_first_and_mismatch) ... ok
+test_allowlist_denies_everything_not_granted (test_guardrails.GuardTests.test_allowlist_denies_everything_not_granted) ... ok
+test_final_output_schema (test_guardrails.GuardTests.test_final_output_schema) ... ok
+test_injection_scanner_flags_but_keeps_data (test_guardrails.GuardTests.test_injection_scanner_flags_but_keeps_data) ... ok
+test_journal_tamper_detected (test_guardrails.GuardTests.test_journal_tamper_detected) ... ok
+test_loop_detection (test_guardrails.GuardTests.test_loop_detection) ... ok
+test_result_size_limit (test_guardrails.GuardTests.test_result_size_limit) ... ok
+test_roles_are_separate (test_guardrails.GuardTests.test_roles_are_separate) ... ok
+test_schema_lite (test_guardrails.GuardTests.test_schema_lite) ... ok
+test_schema_violations (test_guardrails.GuardTests.test_schema_violations) ... ok
+test_tool_call_budget (test_guardrails.GuardTests.test_tool_call_budget) ... ok
+test_db_least_privilege (test_mcp_servers.ServerTests.test_db_least_privilege) ... ok
+test_discover_and_deterministic_list (test_mcp_servers.ServerTests.test_discover_and_deterministic_list) ... ok
+test_expired_token (test_mcp_servers.ServerTests.test_expired_token) ... ok
+test_no_token_and_forged_token (test_mcp_servers.ServerTests.test_no_token_and_forged_token) ... ok
+test_per_run_rate_limit (test_mcp_servers.ServerTests.test_per_run_rate_limit) ... ok
+test_sandbox_env_has_no_inherited_secrets (test_mcp_servers.ServerTests.test_sandbox_env_has_no_inherited_secrets) ... ok
+test_server_rejects_unsafe_rationale_and_domain_violations (test_mcp_servers.ServerTests.test_server_rejects_unsafe_rationale_and_domain_violations) ... ok
+test_server_validates_args_itself (test_mcp_servers.ServerTests.test_server_validates_args_itself) ... ok
+test_token_of_other_server_rejected (test_mcp_servers.ServerTests.test_token_of_other_server_rejected) ... ok
+test_token_scoped_to_tools (test_mcp_servers.ServerTests.test_token_scoped_to_tools) ... ok
+test_flow_and_rights (test_ui_api.UiApi.test_flow_and_rights) ... ok
+test_index_served_with_csp (test_ui_api.UiApi.test_index_served_with_csp) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 2.007s
+
+OK

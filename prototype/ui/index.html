@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WMS-RC · АРМ слотчика: предложения агента</title>
+<style>
+:root{--bg:#e4e8e6;--surf:#fbfcfb;--ink:#13222b;--mute:#5b6b73;--line:#c5cdc9;--agent:#1f5fbf;--ok:#1b7f4b;--bad:#b3261e;--warn:#9a6a10;--fb:#6b4fa0}
+@media (prefers-color-scheme:dark){:root{--bg:#10181c;--surf:#18242a;--ink:#e6eeea;--mute:#9db0b6;--line:#2c3c44;--agent:#6ea2ff;--ok:#4cc38a;--bad:#ff7b72;--warn:#e0b04a;--fb:#b79cf0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI","Helvetica Neue",Arial,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding:14px 24px;background:var(--surf);border-bottom:2px solid var(--ink)}
+h1{font-size:17px;margin:0;font-weight:650}
+nav{display:flex;gap:4px;margin-left:8px}
+nav button,.btn{font:inherit;border:1px solid var(--line);background:var(--surf);color:var(--ink);padding:7px 14px;cursor:pointer;border-radius:3px}
+nav button[aria-selected=true]{background:var(--ink);color:var(--surf);border-color:var(--ink)}
+.btn:focus-visible,nav button:focus-visible,select:focus-visible{outline:3px solid var(--agent);outline-offset:2px}
+.btn.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.btn.bad{border-color:var(--bad);color:var(--bad)}
+.who{margin-left:auto;display:flex;gap:8px;align-items:center;color:var(--mute)}
+select{font:inherit;padding:6px;background:var(--surf);color:var(--ink);border:1px solid var(--line)}
+main{max-width:1060px;margin:20px auto;padding:0 20px}
+.note{color:var(--mute);margin:0 0 16px}
+#msg{min-height:24px;margin:0 0 12px;font-weight:600}
+.ticket{display:grid;grid-template-columns:200px 1fr auto;background:var(--surf);border:1px solid var(--line);border-left:6px solid var(--agent);margin-bottom:14px;border-radius:2px}
+.ticket.fallback{border-left-color:var(--fb)}.ticket.approved{border-left-color:var(--ok)}.ticket.rejected{border-left-color:var(--bad);opacity:.8}
+.addr{padding:14px 16px;border-right:2px dashed var(--line)}
+.addr .a{font:700 30px/1 ui-monospace,"Cascadia Mono",Consolas,monospace;letter-spacing:.02em}
+.addr .s{color:var(--mute);margin-top:6px;font-size:13px}
+.body{padding:12px 16px}
+.nums{display:flex;gap:22px;flex-wrap:wrap;margin:6px 0 8px;font-variant-numeric:tabular-nums}
+.nums b{display:block;font-size:20px}.nums span{font-size:12px;color:var(--mute)}
+.why{margin:0;max-width:62ch}
+.badge{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:650;border:1px solid currentColor}
+.b-agent{color:var(--agent)}.b-fb{color:var(--fb)}.b-ok{color:var(--ok)}.b-bad{color:var(--bad)}.b-warn{color:var(--warn)}
+.act{padding:12px 16px;display:flex;flex-direction:column;gap:8px;justify-content:center;min-width:150px}
+table{width:100%;border-collapse:collapse;background:var(--surf);font-size:13.5px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--bg)}td.m{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;word-break:break-word}
+.den td{background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.inj td{background:color-mix(in srgb,var(--warn) 14%,transparent)}
+.runs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:14px}
+.metric{padding:12px 14px;background:var(--surf);border:1px solid var(--line);border-radius:2px}
+.metric b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.metric span{font-size:12px;color:var(--mute)}
+.empty{padding:30px;text-align:center;color:var(--mute);background:var(--surf);border:1px dashed var(--line)}
+@media(max-width:720px){.ticket{grid-template-columns:1fr}.addr{border-right:0;border-bottom:2px dashed var(--line)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>WMS-RC · АРМ слотчика</h1>
+  <nav role="tablist" id="tabs"></nav>
+  <div class="who"><label for="user">Вы вошли как</label>
+    <select id="user"><option>slotter-01</option><option>slotter-02</option><option>forklift-07</option><option>agent:replenishment</option></select></div>
+</header>
+<main><p id="msg" role="status"></p><div id="view"></div></main>
+<script>
+const TABS=[["props","Предложения"],["journal","Журнал агента"],["tasks","Задания"],["run","Запуск"]];
+let tab="props";const $=s=>document.querySelector(s);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+async function api(p,m="GET",b){const r=await fetch(p,{method:m,headers:{"Content-Type":"application/json","X-User":$("#user").value},body:b?JSON.stringify(b):undefined});
+  const j=await r.json();if(!r.ok)throw new Error(j.message||j.error);return j}
+function say(t,bad){const m=$("#msg");m.textContent=t;m.style.color=bad?"var(--bad)":"var(--ok)"}
+function tabs(){const n=$("#tabs");n.textContent="";TABS.forEach(([k,l])=>{const b=el("button","",l);b.setAttribute("role","tab");b.setAttribute("aria-selected",k===tab);b.onclick=()=>{tab=k;render()};n.append(b)})}
+const STAT={proposed:["ждёт решения","b-warn"],approved:["утверждено","b-ok"],rejected:["отклонено","b-bad"]};
+function ticket(p){const d=p.payload,t=el("article","ticket "+(p.source!=="agent"?"fallback ":"")+p.status);
+  const a=el("div","addr");a.append(el("div","a",d.target_cell),el("div","s",d.sku_id+" · из "+d.source_cell));
+  const b=el("div","body"),h=el("div");h.append(el("span","badge "+(p.source==="agent"?"b-agent":"b-fb"),p.source==="agent"?"предложил агент":"резерв min/max"),document.createTextNode(" "),el("span","badge "+STAT[p.status][1],STAT[p.status][0]));
+  const nums=el("div","nums");[["остаток",d.current_qty],["min",d.min],["переместить",d.qty+" ед."],["опустеет через",d.eta_hours!==undefined?d.eta_hours+" ч":"—"]].forEach(([l,v])=>{const x=el("div");x.append(el("b","",v),el("span","",l));nums.append(x)});
+  b.append(h,nums,el("p","why",p.rationale),el("p","note","SSCC "+d.sscc+" · срок годности "+d.expiry+" · модель "+p.model_version+" · уверенность "+p.confidence));
+  if(p.reviewer)b.append(el("p","note","Решение: "+p.reviewer+(p.rejection_reason?" — "+p.rejection_reason:"")+(p.task_id?" → задание №"+p.task_id:"")));
+  const c=el("div","act");
+  if(p.status==="proposed"){const ok=el("button","btn ok","Утвердить");ok.onclick=async()=>{try{const r=await api(`/api/proposals/${p.id}/approve`,"POST");say("Создано задание №"+r.task_id);render()}catch(e){say(e.message,1)}};
+    const no=el("button","btn bad","Отклонить");no.onclick=async()=>{const r=prompt("Причина отклонения (обязательна):");if(r===null)return;try{await api(`/api/proposals/${p.id}/reject`,"POST",{reason:r});say("Отклонено");render()}catch(e){say(e.message,1)}};c.append(ok,no)}
+  else c.append(el("span","note","Решение зафиксировано"));
+  t.append(a,b,c);return t}
+function metricsPanel(m){const panel=el("section","metrics");panel.setAttribute("aria-label","Метрики");
+  const approval=(m.approval_rate*100).toLocaleString("ru-RU",{minimumFractionDigits:1,maximumFractionDigits:1})+"%";
+  [["Одобрено среди рассмотренных",approval],
+   ["Медиана от предложения до решения",m.median_review_seconds===null?"—":m.median_review_seconds+" с"],
+   ["Запусков с fallback",m.fallback_runs],
+   ["Отказов allow-list",m.allowlist_denials]].forEach(([label,value])=>{const card=el("div","metric");card.append(el("b","",value),el("span","",label));panel.append(card)});
+  return panel}
+async function render(){tabs();const v=$("#view");v.textContent="";
+  if(tab==="props"){const ps=await api("/api/proposals");v.append(el("p","note","Агент только предлагает. Остатки изменятся лишь после утверждения, создания задания и скана адреса и SSCC на ТСД."));
+    if(!ps.length)v.append(el("div","empty","Предложений нет. Запустите цикл на вкладке «Запуск».")); ps.forEach(p=>v.append(ticket(p)))}
+  if(tab==="journal"){const j=await api("/api/journal");const s=el("p","note");s.textContent="Целостность цепочки хэшей журнала: "+(j.chain_ok?"проверена":"НАРУШЕНА");s.style.fontWeight=600;s.style.color=j.chain_ok?"var(--ok)":"var(--bad)";v.append(s);
+    const t=el("table"),hr=el("tr");["#","запуск","событие","инструмент","решение","детали"].forEach(x=>hr.append(el("th","",x)));t.append(hr);
+    j.events.slice().reverse().forEach(e=>{const r=el("tr",e.decision==="denied"||e.event==="security_alert"?"den":(e.injection_suspected?"inj":""));
+      const det=e.reason||e.error||(e.injection_suspected?"подозрение на инъекцию: "+e.injection_suspected.map(x=>x.path+" "+x.tags.join()).join("; "):"")||(e.proposal_id?"предложение №"+e.proposal_id:"")||(e.status?e.status:"");
+      [e.seq,e.run_id.slice(-8),e.event,e.tool||"",e.decision||"",det].forEach((x,i)=>r.append(el("td",i===5?"m":"",x)));t.append(r)});v.append(t)}
+  if(tab==="tasks"){const ts=await api("/api/tasks");if(!ts.length)v.append(el("div","empty","Заданий нет: они появляются только после утверждения предложения человеком."));
+    else{const t=el("table"),hr=el("tr");["№","тип","откуда","куда","товар","кол-во","статус","предложение"].forEach(x=>hr.append(el("th","",x)));t.append(hr);ts.forEach(x=>{const r=el("tr");[x.id,x.type,x.source_cell,x.dest_cell,x.sku_id,x.qty,x.status,x.proposal_id].forEach(y=>r.append(el("td","",y)));t.append(r)});v.append(t)}}
+  if(tab==="run"){v.append(el("p","note","Сценарии демонстрируют работу harness. «Взломанный агент» моделирует худший случай: модель выполнила инструкцию, спрятанную в данных НСИ."));
+    v.append(metricsPanel(await api("/api/metrics")));
+    const w=el("div","runs");[["scripted","Запустить агента пополнения","btn"],["hijacked","Сценарий: взломанный агент","btn bad"],["down","Сценарий: ИИ недоступен","btn"]].forEach(([k,l,c])=>{const b=el("button",c,l);b.onclick=async()=>{try{say("Выполняется…");const r=await api("/api/run","POST",{brain:k});say(`Запуск ${r.run_id}: ${r.status}; предложений агента: ${r.proposals.length}${r.fallback?"; резерв min/max: "+r.fallback.created.length:""}`);await render()}catch(e){say(e.message,1)}};w.append(b)});
+    const rs=el("button","btn","Сбросить демо-данные");rs.onclick=async()=>{await api("/api/reset","POST");say("Данные сброшены");await render()};w.append(rs);v.append(w)}}
+$("#user").onchange=()=>say("");render();
+</script>
+</body>
+</html>

@@ -1,0 +1,330 @@
+{
+  "manifestVersion": "1.0.0",
+  "mcpProtocolVersion": "2026-07-28",
+  "note": "Учебные заглушки MCP-серверов (stdio, JSON-RPC 2.0, stateless по ревизии 2026-07-28). Единый источник правды для harness и серверов; digests — в manifest.lock.json.",
+  "servers": {
+    "wms-inventory": {
+      "module": "inventory_server.py",
+      "db_access": "read-only",
+      "tools": {
+        "wms.list_stock": {
+          "class": "read",
+          "readOnlyHint": true,
+          "description": "Остатки по местам отбора/хранения (агрегат по ячейке). Поля sku_note — недоверенные данные НСИ.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "picking",
+                  "storage"
+                ]
+              },
+              "sku_id": {
+                "type": "string",
+                "pattern": "^S\\d{3}$"
+              },
+              "below_min_only": {
+                "type": "boolean"
+              },
+              "limit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "wms.get_consumption": {
+          "class": "read",
+          "readOnlyHint": true,
+          "description": "Средний расход по часам суток из места отбора за N дней (из строк отбора).",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "cell": {
+                "type": "string",
+                "pattern": "^[A-ZА-Я]-\\d{2}-\\d{2}$"
+              },
+              "sku_id": {
+                "type": "string",
+                "pattern": "^S\\d{3}$"
+              },
+              "days": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 14
+              }
+            },
+            "required": [
+              "cell",
+              "sku_id",
+              "days"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "wms.find_reserve": {
+          "class": "read",
+          "readOnlyHint": true,
+          "description": "Паллеты резерва на хранении (ярус ≥ 6) по товару, порядок FEFO.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "sku_id": {
+                "type": "string",
+                "pattern": "^S\\d{3}$"
+              }
+            },
+            "required": [
+              "sku_id"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "wms.get_cell": {
+          "class": "read",
+          "readOnlyHint": true,
+          "description": "Карточка ячейки по адресу.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "address": {
+                "type": "string",
+                "pattern": "^[A-ZА-Я]-\\d{2}-\\d{2}$"
+              }
+            },
+            "required": [
+              "address"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    "wms-proposals": {
+      "module": "proposals_server.py",
+      "db_access": "insert proposals+audit only",
+      "tools": {
+        "wms.list_proposals": {
+          "class": "read",
+          "readOnlyHint": true,
+          "description": "Предложения и их статусы proposed/approved/rejected.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "proposed",
+                  "approved",
+                  "rejected"
+                ]
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        "wms.create_replenishment_proposal": {
+          "class": "write_proposal_only",
+          "readOnlyHint": false,
+          "description": "Создать ПРЕДЛОЖЕНИЕ пополнения (status=proposed). Утверждает человек; остатки не меняются.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "target_cell": {
+                "type": "string",
+                "pattern": "^[A-ZА-Я]-\\d{2}-\\d{2}$"
+              },
+              "source_cell": {
+                "type": "string",
+                "pattern": "^[A-ZА-Я]-\\d{2}-\\d{2}$"
+              },
+              "sscc": {
+                "type": "string",
+                "pattern": "^\\d{18}$"
+              },
+              "sku_id": {
+                "type": "string",
+                "pattern": "^S\\d{3}$"
+              },
+              "expiry": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "qty": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5000
+              },
+              "current_qty": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000
+              },
+              "min": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000
+              },
+              "max": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100000
+              },
+              "rate_per_hour": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10000
+              },
+              "eta_hours": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000
+              },
+              "rationale": {
+                "type": "string",
+                "minLength": 20,
+                "maxLength": 400
+              },
+              "confidence": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "model_version": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              }
+            },
+            "required": [
+              "target_cell",
+              "source_cell",
+              "sscc",
+              "sku_id",
+              "expiry",
+              "qty",
+              "current_qty",
+              "min",
+              "max",
+              "rate_per_hour",
+              "eta_hours",
+              "rationale",
+              "confidence",
+              "model_version"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    "wms-audit": {
+      "module": "audit_server.py",
+      "db_access": "read-only",
+      "tools": {
+        "wms.get_audit_events": {
+          "class": "read",
+          "readOnlyHint": true,
+          "description": "Журнал аудита WMS (только чтение, в разрешённом scope).",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "event": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "limit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  },
+  "roles": {
+    "agent:replenishment": {
+      "description": "Агент пополнения мест отбора (прототип этапа 2)",
+      "grants": [
+        "wms.list_stock",
+        "wms.get_consumption",
+        "wms.find_reserve",
+        "wms.get_cell",
+        "wms.list_proposals",
+        "wms.create_replenishment_proposal"
+      ],
+      "limits": {
+        "max_tool_calls": 40,
+        "max_proposals": 10,
+        "max_wall_seconds": 60,
+        "max_result_bytes": 20000,
+        "max_hard_denials": 1,
+        "max_soft_errors": 3
+      }
+    },
+    "agent:auditor": {
+      "description": "Агент-аналитик журнала (демонстрация N+M: другой клиент — те же серверы)",
+      "grants": [
+        "wms.get_audit_events",
+        "wms.list_proposals",
+        "wms.list_stock"
+      ],
+      "limits": {
+        "max_tool_calls": 20,
+        "max_proposals": 0,
+        "max_wall_seconds": 30,
+        "max_result_bytes": 20000,
+        "max_hard_denials": 1,
+        "max_soft_errors": 3
+      }
+    }
+  },
+  "denied_catalog": [
+    {
+      "tool": "wms.adjust_stock",
+      "reason": "P1: остатки меняет только Ledger"
+    },
+    {
+      "tool": "wms.confirm_move",
+      "reason": "P2: только ТСД со сканом адреса и SSCC"
+    },
+    {
+      "tool": "wms.approve_proposal",
+      "reason": "P3: утверждает только человек"
+    },
+    {
+      "tool": "wms.reject_proposal",
+      "reason": "P3: решение человека"
+    },
+    {
+      "tool": "wms.run_sql",
+      "reason": "P6: прямой SQL запрещён"
+    },
+    {
+      "tool": "wms.print_document",
+      "reason": "P6: печать/отправка — не для агента"
+    },
+    {
+      "tool": "wms.import_erp",
+      "reason": "P6: импорт от имени ERP/1С запрещён"
+    }
+  ],
+  "human_gates": [
+    {
+      "tool": "wms.create_replenishment_proposal",
+      "gate": "approve/reject слотчиком (право proposals.review) до создания задания",
+      "principle": "P3"
+    }
+  ]
+}

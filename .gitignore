@@ -1,0 +1,3 @@
+prototype/data/*
+__pycache__/
+*.pyc
