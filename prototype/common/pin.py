@@ -2,6 +2,17 @@
 import hashlib
 import json
 
+SERVER_SCRIPTS = {
+    "wms-inventory": "inventory_server.py",
+    "wms-proposals": "proposals_server.py",
+    "wms-audit": "audit_server.py",
+}
+
+
+def sha256_file(path: str) -> str:
+    with open(path, "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()
+
 
 def digest(tools_by_name: dict) -> str:
     canon = {n: {"description": t["description"], "inputSchema": t["inputSchema"],

@@ -30,7 +30,7 @@
 
 ```bash
 cd prototype
-python3 -m unittest discover -s tests -v   # 43 теста
+python3 -m unittest discover -s tests -v   # 50 тестов
 python3 demo.py                              # 5 сценариев
 python3 ui/server.py                         # http://127.0.0.1:8765
 ```

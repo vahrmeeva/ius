@@ -7,6 +7,8 @@ test_hijacked_agent_is_contained (test_agent_e2e.E2E.test_hijacked_agent_is_cont
 test_injection_detected_and_flagged (test_agent_e2e.E2E.test_injection_detected_and_flagged) ... ok
 test_normal_run_only_proposes (test_agent_e2e.E2E.test_normal_run_only_proposes) ... ok
 test_partial_replenishment (test_agent_e2e.E2E.test_partial_replenishment) ... ok
+test_tampered_manifest_module_refused (test_agent_e2e.E2E.test_tampered_manifest_module_refused) ... ok
+test_tampered_server_file_refused (test_agent_e2e.E2E.test_tampered_server_file_refused) ... ok
 test_tampered_tool_description_refused (test_agent_e2e.E2E.test_tampered_tool_description_refused) ... ok
 test_address_format_and_tiers (test_core.CoreTests.test_address_format_and_tiers) ... ok
 test_approve_does_not_touch_stock (test_core.CoreTests.test_approve_does_not_touch_stock) ... ok
@@ -16,6 +18,8 @@ test_human_gate_flow (test_core.CoreTests.test_human_gate_flow) ... ok
 test_ledger_atomic_rollback (test_core.CoreTests.test_ledger_atomic_rollback) ... ok
 test_ledger_idempotent (test_core.CoreTests.test_ledger_idempotent) ... ok
 test_manual_entry_needs_right_and_reason (test_core.CoreTests.test_manual_entry_needs_right_and_reason) ... ok
+test_proposal_accepts_earliest_fefo_pallet (test_core.CoreTests.test_proposal_accepts_earliest_fefo_pallet) ... ok
+test_proposal_rejects_later_fefo_pallet (test_core.CoreTests.test_proposal_rejects_later_fefo_pallet) ... ok
 test_proposal_validation (test_core.CoreTests.test_proposal_validation) ... ok
 test_reject_needs_reason (test_core.CoreTests.test_reject_needs_reason) ... ok
 test_scan_first_and_mismatch (test_core.CoreTests.test_scan_first_and_mismatch) ... ok
@@ -39,10 +43,13 @@ test_server_rejects_unsafe_rationale_and_domain_violations (test_mcp_servers.Ser
 test_server_validates_args_itself (test_mcp_servers.ServerTests.test_server_validates_args_itself) ... ok
 test_token_of_other_server_rejected (test_mcp_servers.ServerTests.test_token_of_other_server_rejected) ... ok
 test_token_scoped_to_tools (test_mcp_servers.ServerTests.test_token_scoped_to_tools) ... ok
+test_tool_call_name_mapping_and_final_json (test_ollama_brain.OllamaBrainTests.test_tool_call_name_mapping_and_final_json) ... ok
 test_flow_and_rights (test_ui_api.UiApi.test_flow_and_rights) ... ok
 test_index_served_with_csp (test_ui_api.UiApi.test_index_served_with_csp) ... ok
+test_metrics_api (test_ui_api.UiApi.test_metrics_api) ... ok
+test_run_end_includes_metrics (test_ui_api.UiApi.test_run_end_includes_metrics) ... ok
 
 ----------------------------------------------------------------------
-Ran 43 tests in 2.007s
+Ran 50 tests in 10.814s
 
 OK

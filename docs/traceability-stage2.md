@@ -11,11 +11,11 @@
 | AR-05 | P7, NFR-09 | все процессы | A15 Audit; A18 | `harness/journal.py`, `store.audit` | `test_journal_tamper_detected`, `test_audit_chain_tamper_detected` | T8 |
 | AR-06 | P4, NFR-07, EARS-14 | П2 / F2.3 → резерв | A18; A03 (min/max) | `orchestrator.run_cycle`, `minmax.py` | `test_ai_down_falls_back_to_minmax`, `test_tampered_tool_description_refused` | T2, T10 |
 | AR-07 | P6 | П2 / F2.3 | A18; A15 | `common/capabilities.py`, `mcp_servers/base.py` | `test_no_token_and_forged_token`, `test_expired_token`, `test_token_scoped_to_tools`, `test_token_of_other_server_rejected` | T4 |
-| AR-08 | P6 | П2 / F2.3 | A18 | `common/pin.py`, `pin_manifest.py` | `test_tampered_tool_description_refused` | T2, T12 |
+| AR-08 | P6 | П2 / F2.3 | A18 | `common/pin.py` (`SERVER_SCRIPTS`, SHA-256 файла сервера), `orchestrator.run_cycle`, `manifest.lock.json` | `test_tampered_tool_description_refused`, `test_tampered_manifest_module_refused`, `test_tampered_server_file_refused` | T2, T12 |
 | AR-09 | P3, EARS-08 | П2 / F2.4 (human-gate) | A17; АРМ слотчика | `store.approve_proposal`, `store.reject_proposal`, `ui/server.py` | `test_human_gate_flow`, `test_reject_needs_reason`, `test_flow_and_rights` | T6, T7 |
 | AR-10 | P1, P2, EARS-07 | П2 / F2.2 | A16 ТСД; A14 Ledger | `store.confirm_move`, `ledger_move` | `test_scan_first_and_mismatch`, `test_approve_does_not_touch_stock`, `test_full_human_flow_changes_stock_only_after_scan` | T3, T14 |
 | AR-11 | P6, NFR-10 | П2 / F2.3 | A18 | `harness/sandbox.py`, `store._authorizer` | `test_db_least_privilege`, `test_sandbox_env_has_no_inherited_secrets`, `test_server_validates_args_itself` | T9, T13 |
-| AR-12 | NFR-18 | П9 (метрики) | A18; A12 | поле `run_end` журнала | проверяется демонстрацией (`demo-output/journal.jsonl`) | T10 |
+| AR-12 | NFR-18 | П9 (метрики) | A18; A12 | поля `run_end` журнала и endpoint `/api/metrics` | `test_run_end_includes_metrics`, `test_metrics_api` | T6, T10 |
 
 ## Покрытие элементов функциональной архитектуры
 
@@ -31,6 +31,6 @@
 
 ## Обратная проверка
 
-- Каждое AR имеет хотя бы один тест; AR-12 проверяется демонстрацией, а не автотестом: это зафиксированный пробел (TA-26).
+- Каждое AR имеет хотя бы один автотест; AR-12 проверяется `test_run_end_includes_metrics` и `test_metrics_api`.
 - Все точки human-gate модели этапа 1 для П2 (F2.4) реализованы работающим кодом; F2.6, F7.3, F8.3 — на уровне макетов (ARM-3, ARM-4).
 - Для угроз T1…T14, кроме T11, в прототипе есть хотя бы одна проверенная тестом мера; для T11 (отравление данных/модели) меры только проектные (отмечено в `09`).

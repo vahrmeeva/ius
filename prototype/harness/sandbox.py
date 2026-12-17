@@ -10,7 +10,10 @@ import subprocess
 import sys
 import tempfile
 
+from common.pin import SERVER_SCRIPTS
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SERVER_DIR = os.path.join(ROOT, "mcp_servers")
 
 
 def build_env(db_path, key_hex, manifest=None):
@@ -29,9 +32,11 @@ def _limits():
 
 
 def spawn(script, env):
+    if script not in SERVER_SCRIPTS.values():
+        raise ValueError("unsupported MCP server script")
     cwd = tempfile.mkdtemp(prefix="mcp-sandbox-")
     err = open(os.path.join(cwd, "stderr.log"), "w+")
-    p = subprocess.Popen([sys.executable, "-I", os.path.join(ROOT, "mcp_servers", script)], env=env, cwd=cwd,
+    p = subprocess.Popen([sys.executable, "-I", os.path.join(SERVER_DIR, script)], env=env, cwd=cwd,
                          stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=err, text=True, bufsize=1,
                          preexec_fn=_limits, start_new_session=True)
     p.errlog = err

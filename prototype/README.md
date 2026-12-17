@@ -3,7 +3,7 @@
 Работает на стандартной библиотеке Python 3.12, без сети и зависимостей.
 
 ```bash
-python3 -m unittest discover -s tests -v    # 43 теста (≈ 2 с)
+python3 -m unittest discover -s tests -v    # 50 тестов (≈ 11 с)
 python3 demo.py                               # 5 сценариев, вывод в demo-output/
 python3 ui/server.py                          # интерфейс на http://127.0.0.1:8765
 python3 pin_manifest.py                       # обновить digest описаний инструментов после согласованных правок манифеста
@@ -18,7 +18,7 @@ python3 pin_manifest.py                       # обновить digest опис
 | `harness/` | цикл агента, guardrails, sandbox, MCP-клиент, журнал, оркестратор, «мозги» агента |
 | `common/` | валидатор схем, capability-токены, digest инструментов |
 | `ui/` | интерфейс «агент предлагает, человек утверждает» и сервер |
-| `tests/` | 43 теста: ядро, guardrails, MCP, сквозные сценарии, UI-API |
+| `tests/` | 50 тестов: ядро, guardrails, MCP, сквозные сценарии, UI-API и Ollama |
 | `demo-output/` | результаты демонстрации: `demo.txt`, `tests.txt`, `journal.jsonl`, `metrics.json` |
 
 Манифест интеграций — `../mcp/manifest.json`; документация — `../docs/architecture/`.

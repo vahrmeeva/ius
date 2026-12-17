@@ -4,9 +4,10 @@ import os
 import shutil
 import tempfile
 import unittest
+from unittest import mock
 
 from helpers import ROOT, fresh_db, snapshot, store
-from harness import journal, orchestrator
+from harness import journal, orchestrator, sandbox
 
 
 class E2E(unittest.TestCase):
@@ -91,6 +92,35 @@ class E2E(unittest.TestCase):
         r = orchestrator.run_cycle(self.path, "scripted", self.jp, server_manifest=tp)
         self.assertEqual(r["status"], "pin_mismatch")
         self.assertTrue([e for e in self.events(r["run_id"]) if e.get("kind") == "tool_manifest_mismatch"])
+        self.assertTrue(r["fallback"]["created"])
+
+    def test_tampered_manifest_module_refused(self):
+        with tempfile.TemporaryDirectory() as d:
+            manifest_copy = os.path.join(d, "manifest.json")
+            shutil.copyfile(orchestrator.MANIFEST, manifest_copy)
+            with open(manifest_copy, encoding="utf-8") as f:
+                manifest = json.load(f)
+            manifest["servers"]["wms-inventory"]["module"] = "untrusted_server.py"
+            with open(manifest_copy, "w", encoding="utf-8") as f:
+                json.dump(manifest, f, ensure_ascii=False)
+            with mock.patch.object(orchestrator, "MANIFEST", manifest_copy):
+                r = orchestrator.run_cycle(self.path, "scripted", self.jp)
+        self.assertEqual(r["status"], "pin_mismatch")
+        self.assertTrue([e for e in self.events(r["run_id"])
+                         if e.get("event") == "security_alert" and e.get("kind") == "server_module_mismatch"])
+        self.assertTrue(r["fallback"]["created"])
+
+    def test_tampered_server_file_refused(self):
+        with tempfile.TemporaryDirectory() as server_dir:
+            server_copy = os.path.join(server_dir, "inventory_server.py")
+            shutil.copyfile(os.path.join(sandbox.SERVER_DIR, "inventory_server.py"), server_copy)
+            with open(server_copy, "a", encoding="utf-8") as f:
+                f.write("\n# tampered copy\n")
+            with mock.patch.object(sandbox, "SERVER_DIR", server_dir):
+                r = orchestrator.run_cycle(self.path, "scripted", self.jp)
+        self.assertEqual(r["status"], "pin_mismatch")
+        self.assertTrue([e for e in self.events(r["run_id"])
+                         if e.get("event") == "security_alert" and e.get("kind") == "server_file_mismatch"])
         self.assertTrue(r["fallback"]["created"])
 
     def test_full_human_flow_changes_stock_only_after_scan(self):  # цепочка P3 → P2 → P1

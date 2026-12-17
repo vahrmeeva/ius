@@ -5,7 +5,7 @@ import secrets
 import time
 
 from common import capabilities
-from common.pin import digest
+from common.pin import SERVER_SCRIPTS, digest, sha256_file
 from harness import brains, sandbox
 from harness.agent import run_agent
 from harness.journal import Journal
@@ -24,7 +24,9 @@ def load_manifest():
 
 
 class PinMismatch(Exception):
-    pass
+    def __init__(self, server, kind="tool_manifest_mismatch"):
+        self.kind = kind
+        super().__init__(server)
 
 
 def make_brain(kind, as_of, tools):
@@ -59,18 +61,31 @@ def run_cycle(db_path, brain_kind="scripted", journal_path=None, role="agent:rep
     clients, tokens, result = {}, {}, None
     try:
         for s in needed:
+            script = SERVER_SCRIPTS.get(s)
+            if script is None or manifest["servers"].get(s, {}).get("module") != script:
+                raise PinMismatch(s, "server_module_mismatch")
+            try:
+                server_hash = sha256_file(os.path.join(sandbox.SERVER_DIR, script))
+            except OSError:
+                raise PinMismatch(s, "server_file_mismatch") from None
+            lock_entry = lock.get(s)
+            if not isinstance(lock_entry, dict) or lock_entry.get("server_sha256") != server_hash:
+                raise PinMismatch(s, "server_file_mismatch")
+        for s in needed:
             key = capabilities.derive_key(master, s)
             env = sandbox.build_env(db_path, key.hex(), server_manifest)
-            clients[s] = McpClient(s, sandbox.spawn(manifest["servers"][s]["module"], env))
+            clients[s] = McpClient(s, sandbox.spawn(SERVER_SCRIPTS[s], env))
             clients[s].discover()
-            if digest({t["name"]: t for t in clients[s].list_tools()}) != lock[s]:
+            lock_entry = lock.get(s)
+            pinned_tools = lock_entry.get("tools") if isinstance(lock_entry, dict) else None
+            if digest({t["name"]: t for t in clients[s].list_tools()}) != pinned_tools:
                 raise PinMismatch(s)
             grants = [t for t in role_cfg["grants"] if tool_to_server[t] == s]
             tokens[s] = capabilities.issue(key, role, grants, run_id)
         brain = make_brain(brain_kind, as_of, {t: schemas[t] for t in role_cfg["grants"]})
         result = run_agent(brain, role, role_cfg, tool_to_server, clients, tokens, schemas, journal, run_id)
     except PinMismatch as e:
-        journal.append(run_id, "security_alert", kind="tool_manifest_mismatch", server=str(e))
+        journal.append(run_id, "security_alert", kind=e.kind, server=str(e))
         result = {"status": "pin_mismatch", "final": None, "proposals": [], "tool_calls": 0, "denials": 0,
                   "seconds": 0, "usage": {}}
     except brains.BrainUnavailable as e:

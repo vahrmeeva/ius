@@ -16,7 +16,7 @@
 | 5 | Implement: ядро WMS и контур доверия | `prototype/wms_stub/`, `tests/test_core.py` | ИИ-ассистент | — | студент | ____ | ____ | 11 тестов ядра |
 | 6 | Implement: MCP и harness | `prototype/mcp_servers/`, `harness/`, `common/`, `mcp/` | ИИ-ассистент | — | студент | ____ | ____ | 3 сервера, 10 guardrails, пиннинг, токены |
 | 7 | Implement: UI и макеты | `prototype/ui/`, `docs/architecture/ui/` | ИИ-ассистент | — | студент | ____ | ____ | 4 экрана ТСД, 6 экранов АРМ; 2 экрана работают |
-| 8 | Анализ и безопасность | `docs/architecture/05–09` | ИИ-ассистент | — | студент | ____ | ____ | 14 угроз, остаточные риски R1–R8 |
+| 8 | Анализ и безопасность | `docs/architecture/05–09` | ИИ-ассистент | — | студент | ____ | ____ | 14 угроз, остаточные риски R1–R9 |
 | 9 | Демо прототипа | `python3 prototype/demo.py`, `demo-output/` | студент + преподаватель | **G5** | преподаватель | ____ | ____ | сценарий демонстрации — раздел 10.4 |
 | 10 | Защита архитектурных решений | весь `docs/architecture/` | студент | **G6** | преподаватель | ____ | ____ | — |
 | 11 | Добавление локального Ollama-адаптера | `prototype/harness/brains.py`, `prototype/harness/orchestrator.py`, `prototype/tests/test_ollama_brain.py`, раздел 7.8 документации | GitHub Copilot | — |  |  |  | Добавлены вид `ollama`, вызов `/api/chat` через `urllib`, tool calling и преобразование имён `wms.x` ⇄ `wms__x`; guardrails не изменялись |
@@ -27,14 +27,14 @@
 
 | Что | Команда | Результат на момент подготовки |
 |---|---|---|
-| Все тесты | `cd prototype && python3 -m unittest discover -s tests -v` | 43 теста, OK; полный вывод — `prototype/demo-output/tests.txt` |
+| Все тесты | `cd prototype && python3 -m unittest discover -s tests -v` | 50 тестов, OK; полный вывод — `prototype/demo-output/tests.txt` |
 | Тесты со строгой проверкой утечек ресурсов | `python3 -W error::ResourceWarning -m unittest discover -s tests` | OK |
 | Демонстрация сценариев | `python3 prototype/demo.py` | вывод — `prototype/demo-output/demo.txt`, журнал — `demo-output/journal.jsonl`, метрики — `metrics.json` |
 | Интерфейс | `python3 prototype/ui/server.py` → `http://127.0.0.1:8765` | скриншоты — `docs/architecture/ui/proto-*.png` |
 | Фиксация digest инструментов | `python3 prototype/pin_manifest.py` | обновляет `mcp/manifest.lock.json` |
 | Mock-тест Ollama HTTP | `cd prototype && python3 -m unittest tests.test_ollama_brain -v` | 1 тест, OK; реальная сеть и реальная Ollama не использовались |
 
-Состав тестов до Ollama-адаптера: ядро — 11; guardrails и журнал — 10; MCP-серверы и sandbox — 10 (в том числе обход harness); сквозные сценарии агента — 10; UI-API — 2. Всего 43. После добавления mock-теста Ollama HTTP — 44 теста в реестре этого сессионного изменения.
+Состав текущего набора: `test_core` — 13; `test_guardrails` — 10; `test_mcp_servers` — 10; `test_agent_e2e` — 12; `test_ollama_brain` — 1; `test_ui_api` — 4. Всего 50 тестов.
 
 Ключевые результаты демонстрации (`demo-output/metrics.json`):
 
@@ -70,7 +70,7 @@
 | 3:00 | Войти как `slotter-01`, утвердить одно, отклонить другое без причины, затем с причиной | human-gate, обязательная причина |
 | 4:00 | «Сценарий: взломанный агент» → вкладка «Журнал агента» | тревога `not_in_allowlist`, подсветка инъекции, резерв min/max |
 | 5:00 | «Сценарий: ИИ недоступен» → «Предложения» | деградация без остановки процесса |
-| 5:30 | В терминале `python3 -m unittest discover -s tests` | 43 теста |
+| 5:30 | В терминале `python3 -m unittest discover -s tests` | 50 тестов |
 | 6:00 | Открыть `09-threat-model.md`, раздел 9.6, и `08-agent-vs-classic.md`, раздел 8.5 | угрозы и сравнение |
 
 ## 10.5. Ограничения и замечания агента о собственных результатах

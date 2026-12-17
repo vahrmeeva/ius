@@ -140,7 +140,7 @@ result = run_cycle("prototype/data/demo.db", "ollama", "prototype/data/journal.j
 
 ```bash
 cd prototype
-python3 -m unittest discover -s tests -v   # 43 теста, ≈ 2 с
+python3 -m unittest discover -s tests -v   # 50 тестов, ≈ 11 с
 python3 demo.py                              # 5 сценариев, вывод в demo-output/
 python3 ui/server.py                         # интерфейс: http://127.0.0.1:8765
 ```
