@@ -1,0 +1,750 @@
+{
+  "_type": "Project",
+  "_id": "7AE075E0",
+  "name": "D3 — Архитектура склада",
+  "ownedElements": [
+    {
+      "_type": "UMLModel",
+      "_id": "EDF9A5C1",
+      "name": "D3. Программно-техническая архитектура",
+      "ownedElements": [
+        {
+          "_type": "UMLPackage",
+          "_id": "2D278CB0",
+          "name": "Зона склада (VLAN-WH) — Wi-Fi 802.11ac, покрытие 100%",
+          "ownedElements": [
+            {
+              "_type": "UMLNode",
+              "_id": "9BAD6513",
+              "name": "АРМ: браузер\n(слотчик, диспетчер, оператор, руководитель)",
+              "ownedElements": []
+            },
+            {
+              "_type": "UMLNode",
+              "_id": "1C3FD3BB",
+              "name": "ТСД Android ×100–140\n(морозостойкие для низкого холода)\nKotlin + Room, offline ≤500",
+              "ownedElements": []
+            },
+            {
+              "_type": "UMLNode",
+              "_id": "6D6D4C92",
+              "name": "Сканеры документов",
+              "ownedElements": []
+            },
+            {
+              "_type": "UMLNode",
+              "_id": "28373170",
+              "name": "Принтеры ZPL ×N",
+              "ownedElements": []
+            }
+          ]
+        },
+        {
+          "_type": "UMLPackage",
+          "_id": "DB941B3F",
+          "name": "DMZ / Приложения (VLAN-APP)",
+          "ownedElements": [
+            {
+              "_type": "UMLNode",
+              "_id": "E2B0B19D",
+              "name": "Reporting worker\n(отчёты, пакет 2000 накладных)",
+              "ownedElements": []
+            },
+            {
+              "_type": "UMLNode",
+              "_id": "F6DDCB7C",
+              "name": "Reverse proxy / LB (nginx)\nTLS 1.2+, mTLS для ERP",
+              "ownedElements": []
+            },
+            {
+              "_type": "UMLNode",
+              "_id": "05D90B54",
+              "name": "WMS app-node 2\n(active-active, rolling update)",
+              "ownedElements": []
+            },
+            {
+              "_type": "UMLNode",
+              "_id": "F04EAC45",
+              "name": "WMS app-node 1\nPython/FastAPI, модули A01–A17",
+              "ownedElements": []
+            }
+          ]
+        },
+        {
+          "_type": "UMLPackage",
+          "_id": "14BD7F43",
+          "name": "Зона данных (VLAN-DATA)",
+          "ownedElements": [
+            {
+              "_type": "UMLNode",
+              "_id": "5A2A68A0",
+              "name": "ERP / 1C (внешняя)",
+              "ownedElements": []
+            },
+            {
+              "_type": "UMLNode",
+              "_id": "6386C5E9",
+              "name": "PostgreSQL primary\n(Ledger, proposals, audit)",
+              "ownedElements": []
+            },
+            {
+              "_type": "UMLNode",
+              "_id": "D58173BF",
+              "name": "Объектное хранилище\n(сканы, акты; MinIO)",
+              "ownedElements": []
+            },
+            {
+              "_type": "UMLNode",
+              "_id": "5F1FCB0B",
+              "name": "PostgreSQL standby\n(streaming replication)",
+              "ownedElements": []
+            },
+            {
+              "_type": "UMLNode",
+              "_id": "0BB3833B",
+              "name": "Архив WAL + бэкап\n(pgBackRest): RPO ≤15 мин",
+              "ownedElements": []
+            }
+          ]
+        },
+        {
+          "_type": "UMLPackage",
+          "_id": "4D8324F1",
+          "name": "Эксплуатация (VLAN-OPS)",
+          "ownedElements": [
+            {
+              "_type": "UMLNode",
+              "_id": "614E760E",
+              "name": "Хранилище секретов\n(OpenBao/Vault)",
+              "ownedElements": []
+            },
+            {
+              "_type": "UMLNode",
+              "_id": "6FBDCF13",
+              "name": "Prometheus + Grafana + Loki\nметрики latency/cost/drift/sync",
+              "ownedElements": []
+            }
+          ]
+        },
+        {
+          "_type": "UMLPackage",
+          "_id": "89128D90",
+          "name": "Зона ИИ / агентов (VLAN-AI), egress закрыт",
+          "ownedElements": [
+            {
+              "_type": "UMLNode",
+              "_id": "6FBA5C5E",
+              "name": "AI-Certificate / AI-Forecast\n(CPU-узел, при необходимости GPU)",
+              "ownedElements": []
+            },
+            {
+              "_type": "UMLNode",
+              "_id": "18B0EEBA",
+              "name": "MCP Gateway + Agent Harness\n(контейнеры, rootless,\n--network none для MCP-серверов)",
+              "ownedElements": []
+            },
+            {
+              "_type": "UMLNode",
+              "_id": "43AEE10C",
+              "name": "MCP-серверы: inventory (RO),\nproposals (insert-only), audit (RO)",
+              "ownedElements": []
+            }
+          ]
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "82240221",
+          "name": "HTTPS",
+          "source": "9BAD6513",
+          "target": "F6DDCB7C"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "C1E53DCA",
+          "name": "HTTPS",
+          "source": "1C3FD3BB",
+          "target": "F6DDCB7C"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "AAAB3B2B",
+          "name": "HTTPS",
+          "source": "6D6D4C92",
+          "target": "F6DDCB7C"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "17F49453",
+          "name": "маршрутизация",
+          "source": "F6DDCB7C",
+          "target": "F04EAC45"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "0222252F",
+          "name": "маршрутизация",
+          "source": "F6DDCB7C",
+          "target": "05D90B54"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "0CB86426",
+          "name": "отчёты",
+          "source": "E2B0B19D",
+          "target": "F6DDCB7C"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "642C7A01",
+          "name": "REST /api/v1 (OAuth2)",
+          "source": "F04EAC45",
+          "target": "6386C5E9"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "73FBE1D3",
+          "name": "REST /api/v1 (OAuth2)",
+          "source": "05D90B54",
+          "target": "6386C5E9"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "0448742C",
+          "name": "сканы / акты",
+          "source": "F04EAC45",
+          "target": "D58173BF"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "897130E3",
+          "name": "sync repl.",
+          "source": "6386C5E9",
+          "target": "5F1FCB0B"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "4D333D22",
+          "name": "WAL archive",
+          "source": "6386C5E9",
+          "target": "0BB3833B"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "3EA02FB1",
+          "name": "интеграция / чтение",
+          "source": "F04EAC45",
+          "target": "5A2A68A0"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "0128F765",
+          "name": "интеграция / чтение",
+          "source": "05D90B54",
+          "target": "5A2A68A0"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "6569E1DE",
+          "name": "секреты",
+          "source": "F04EAC45",
+          "target": "614E760E"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "4633A762",
+          "name": "метрики",
+          "source": "F04EAC45",
+          "target": "6FBDCF13"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "EB869E88",
+          "name": "запрос модели",
+          "source": "18B0EEBA",
+          "target": "6FBA5C5E"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "E82AD4CE",
+          "name": "stdio / локальный сокет",
+          "source": "18B0EEBA",
+          "target": "43AEE10C"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "16D1F8F2",
+          "name": "ограниченная роль БД",
+          "source": "43AEE10C",
+          "target": "6386C5E9"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "1DBC92B4",
+          "name": "proposal API (mTLS)",
+          "source": "18B0EEBA",
+          "target": "F04EAC45"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "99CF804B",
+          "name": "proposal",
+          "source": "F04EAC45",
+          "target": "18B0EEBA"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "6E40730F",
+          "name": "ZPL/9100 (через принт-сервер)",
+          "source": "F04EAC45",
+          "target": "28373170"
+        },
+        {
+          "_type": "UMLDeploymentDiagram",
+          "_id": "DCA6EF37",
+          "name": "D3. Развёртывание и зоны безопасности",
+          "ownedViews": [
+            {
+              "_type": "UMLPackageView",
+              "_id": "FFC44300",
+              "model": "2D278CB0",
+              "left": 20,
+              "top": 45,
+              "width": 1030,
+              "height": 145,
+              "subViews": []
+            },
+            {
+              "_type": "UMLNodeView",
+              "_id": "7368606D",
+              "model": "9BAD6513",
+              "left": 32,
+              "top": 89,
+              "width": 220,
+              "height": 62,
+              "containerView": "FFC44300",
+              "subViews": []
+            },
+            {
+              "_type": "UMLNodeView",
+              "_id": "4CBB142E",
+              "model": "1C3FD3BB",
+              "left": 280,
+              "top": 89,
+              "width": 345,
+              "height": 62,
+              "containerView": "FFC44300",
+              "subViews": []
+            },
+            {
+              "_type": "UMLNodeView",
+              "_id": "8B19BCFB",
+              "model": "6D6D4C92",
+              "left": 652,
+              "top": 93,
+              "width": 190,
+              "height": 54,
+              "containerView": "FFC44300",
+              "subViews": []
+            },
+            {
+              "_type": "UMLNodeView",
+              "_id": "F6DDBB7D",
+              "model": "28373170",
+              "left": 870,
+              "top": 93,
+              "width": 165,
+              "height": 54,
+              "containerView": "FFC44300",
+              "subViews": []
+            },
+            {
+              "_type": "UMLPackageView",
+              "_id": "2A2C259E",
+              "model": "DB941B3F",
+              "left": 170,
+              "top": 210,
+              "width": 555,
+              "height": 280,
+              "subViews": []
+            },
+            {
+              "_type": "UMLNodeView",
+              "_id": "12A2DAF3",
+              "model": "E2B0B19D",
+              "left": 182,
+              "top": 254,
+              "width": 280,
+              "height": 56,
+              "containerView": "2A2C259E",
+              "subViews": []
+            },
+            {
+              "_type": "UMLNodeView",
+              "_id": "304C20D0",
+              "model": "F6DDCB7C",
+              "left": 490,
+              "top": 254,
+              "width": 215,
+              "height": 56,
+              "containerView": "2A2C259E",
+              "subViews": []
+            },
+            {
+              "_type": "UMLNodeView",
+              "_id": "249EEAB8",
+              "model": "05D90B54",
+              "left": 182,
+              "top": 424,
+              "width": 240,
+              "height": 56,
+              "containerView": "2A2C259E",
+              "subViews": []
+            },
+            {
+              "_type": "UMLNodeView",
+              "_id": "A1D1CD05",
+              "model": "F04EAC45",
+              "left": 448,
+              "top": 424,
+              "width": 258,
+              "height": 56,
+              "containerView": "2A2C259E",
+              "subViews": []
+            },
+            {
+              "_type": "UMLPackageView",
+              "_id": "C60AE873",
+              "model": "14BD7F43",
+              "left": 220,
+              "top": 500,
+              "width": 475,
+              "height": 245,
+              "subViews": []
+            },
+            {
+              "_type": "UMLNodeView",
+              "_id": "865D367B",
+              "model": "5A2A68A0",
+              "left": 232,
+              "top": 548,
+              "width": 170,
+              "height": 55,
+              "containerView": "C60AE873",
+              "subViews": []
+            },
+            {
+              "_type": "UMLNodeView",
+              "_id": "82997BEF",
+              "model": "6386C5E9",
+              "left": 418,
+              "top": 548,
+              "width": 210,
+              "height": 60,
+              "containerView": "C60AE873",
+              "subViews": []
+            },
+            {
+              "_type": "UMLNodeView",
+              "_id": "C6F44F75",
+              "model": "D58173BF",
+              "left": 232,
+              "top": 632,
+              "width": 210,
+              "height": 60,
+              "containerView": "C60AE873",
+              "subViews": []
+            },
+            {
+              "_type": "UMLNodeView",
+              "_id": "1F199648",
+              "model": "5F1FCB0B",
+              "left": 232,
+              "top": 694,
+              "width": 210,
+              "height": 48,
+              "containerView": "C60AE873",
+              "subViews": []
+            },
+            {
+              "_type": "UMLNodeView",
+              "_id": "FDD9CCDB",
+              "model": "0BB3833B",
+              "left": 450,
+              "top": 694,
+              "width": 230,
+              "height": 48,
+              "containerView": "C60AE873",
+              "subViews": []
+            },
+            {
+              "_type": "UMLPackageView",
+              "_id": "466C2A82",
+              "model": "4D8324F1",
+              "left": 785,
+              "top": 420,
+              "width": 490,
+              "height": 80,
+              "subViews": []
+            },
+            {
+              "_type": "UMLNodeView",
+              "_id": "54BA24B3",
+              "model": "614E760E",
+              "left": 797,
+              "top": 438,
+              "width": 190,
+              "height": 54,
+              "containerView": "466C2A82",
+              "subViews": []
+            },
+            {
+              "_type": "UMLNodeView",
+              "_id": "07224DF4",
+              "model": "6FBDCF13",
+              "left": 1015,
+              "top": 438,
+              "width": 248,
+              "height": 54,
+              "containerView": "466C2A82",
+              "subViews": []
+            },
+            {
+              "_type": "UMLPackageView",
+              "_id": "1E8C953F",
+              "model": "89128D90",
+              "left": 1290,
+              "top": 205,
+              "width": 645,
+              "height": 280,
+              "subViews": []
+            },
+            {
+              "_type": "UMLNodeView",
+              "_id": "49DABF49",
+              "model": "6FBA5C5E",
+              "left": 1302,
+              "top": 253,
+              "width": 305,
+              "height": 56,
+              "containerView": "1E8C953F",
+              "subViews": []
+            },
+            {
+              "_type": "UMLNodeView",
+              "_id": "9774F87D",
+              "model": "18B0EEBA",
+              "left": 1635,
+              "top": 253,
+              "width": 285,
+              "height": 70,
+              "containerView": "1E8C953F",
+              "subViews": []
+            },
+            {
+              "_type": "UMLNodeView",
+              "_id": "CDB74C0E",
+              "model": "43AEE10C",
+              "left": 1460,
+              "top": 423,
+              "width": 270,
+              "height": 54,
+              "containerView": "1E8C953F",
+              "subViews": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "61DBD869",
+              "model": "82240221",
+              "tail": "7368606D",
+              "head": "304C20D0",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "2333F296",
+              "model": "C1E53DCA",
+              "tail": "4CBB142E",
+              "head": "304C20D0",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "EB28322E",
+              "model": "AAAB3B2B",
+              "tail": "8B19BCFB",
+              "head": "304C20D0",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "CCC8F52B",
+              "model": "17F49453",
+              "tail": "304C20D0",
+              "head": "A1D1CD05",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "0DD304B0",
+              "model": "0222252F",
+              "tail": "304C20D0",
+              "head": "249EEAB8",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "3EA89A1D",
+              "model": "0CB86426",
+              "tail": "12A2DAF3",
+              "head": "304C20D0",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "0DD31C01",
+              "model": "642C7A01",
+              "tail": "A1D1CD05",
+              "head": "82997BEF",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "67D583A2",
+              "model": "73FBE1D3",
+              "tail": "249EEAB8",
+              "head": "82997BEF",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "972D25F3",
+              "model": "0448742C",
+              "tail": "A1D1CD05",
+              "head": "C6F44F75",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "AFD054D8",
+              "model": "897130E3",
+              "tail": "82997BEF",
+              "head": "1F199648",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "D6BA1FBD",
+              "model": "4D333D22",
+              "tail": "82997BEF",
+              "head": "FDD9CCDB",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "8BA99BB6",
+              "model": "3EA02FB1",
+              "tail": "A1D1CD05",
+              "head": "865D367B",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "3C3A288D",
+              "model": "0128F765",
+              "tail": "249EEAB8",
+              "head": "865D367B",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "6F554E3A",
+              "model": "6569E1DE",
+              "tail": "A1D1CD05",
+              "head": "54BA24B3",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "288D3EF4",
+              "model": "4633A762",
+              "tail": "A1D1CD05",
+              "head": "07224DF4",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "0A5209C5",
+              "model": "EB869E88",
+              "tail": "9774F87D",
+              "head": "49DABF49",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "A312E258",
+              "model": "E82AD4CE",
+              "tail": "9774F87D",
+              "head": "CDB74C0E",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "5875144A",
+              "model": "16D1F8F2",
+              "tail": "CDB74C0E",
+              "head": "82997BEF",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "8FF352EA",
+              "model": "1DBC92B4",
+              "tail": "9774F87D",
+              "head": "A1D1CD05",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "5F10B5F9",
+              "model": "99CF804B",
+              "tail": "A1D1CD05",
+              "head": "9774F87D",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "7025D962",
+              "model": "6E40730F",
+              "tail": "A1D1CD05",
+              "head": "F6DDBB7D",
+              "lineStyle": 1,
+              "points": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "formatVersion": "1.0.0",
+  "id": "7AE075E0"
+}

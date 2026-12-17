@@ -1,0 +1,468 @@
+{
+  "_type": "Project",
+  "_id": "5B759639",
+  "name": "D4. Информационная модель (логическая ERD, ядро)",
+  "ownedElements": [
+    {
+      "_type": "UMLModel",
+      "_id": "583F59B1",
+      "name": "Model",
+      "ownedElements": [
+        {
+          "_type": "UMLClass",
+          "_id": "032B8F2E",
+          "name": "SKU\\nPK sku_id\\nname, barcode, zone, shelf_life_days\\nnote (недоверенное)",
+          "attributes": [],
+          "operations": []
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "7DF07AC1",
+          "name": "Cell\\nPK address X-XX-XX\\N aisle, row, slot\\ntier, place, kind: picking\\nstorage zone, sku_id (для picking)\\nmin_level, max_level",
+          "attributes": [],
+          "operations": []
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "26AEE3E4",
+          "name": "Pallet\\nPK sscc\\ncell, sku_id\\nexpiry, qty",
+          "attributes": [],
+          "operations": []
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "2BECD464",
+          "name": "StockBalance\\nPK (cell, sku_id, expiry)\\nqty ≥ 0\\nΔ меняет только Ledger",
+          "attributes": [],
+          "operations": []
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "2320F7A1",
+          "name": "Receipt / ReceiptLine\\nordered_qty, received_qty\\nexpiry, lot, supplier_order_id, TTH",
+          "attributes": [],
+          "operations": []
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "296B5D4A",
+          "name": "Act\\ntype: acceptance / discrepancy / return / writeoff\\nactor_id, status, reason",
+          "attributes": [],
+          "operations": []
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "2B2DB833",
+          "name": "LedgerEntry\\nPK operation_id\\nop_type, actor_id, device_id\\npayload_hash\\nbefore/after_state, created_at",
+          "attributes": [],
+          "operations": []
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "131F9254",
+          "name": "Task\\nPK id\\ntype, source_cell, dest_cell\\nsku_id, expiry, sscc, qty\\nstatus: open→assigned→in_progress→completed",
+          "attributes": [],
+          "operations": []
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "D3963F93",
+          "name": "Proposal\\nPK id\\ntype, source, agent\\nai_minmax: run_id, model_version, payload, rationale, confidence\\nstatus: proposed / approved / rejected\\nreviewer_id, reviewed_at, rejection_reason, task_id",
+          "attributes": [],
+          "operations": []
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "443834C3",
+          "name": "Certificate\\nscan_uri, recognized_fields\\ncandidates, confidence\\nmodel_version, status",
+          "attributes": [],
+          "operations": []
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "CF68F473",
+          "name": "User / Role / Right\\nuser_id, role\\nrights: proposals.review, move.confirm, move.manual_entry",
+          "attributes": [],
+          "operations": []
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "16359784",
+          "name": "CustomerOrder / ShipmentDocument\\nERP order_id, vehicle_id\\nshipping_window, status",
+          "attributes": [],
+          "operations": []
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "67914D28",
+          "name": "AuditEvent\\nPK id, ts, actor, event\\ndetails, prev_hash, hash\\nappend-only, ≥ 3 лет",
+          "attributes": [],
+          "operations": []
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "DFAC3B10",
+          "name": "1:N",
+          "source": "032B8F2E",
+          "target": "7DF07AC1"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "690FA905",
+          "name": "",
+          "source": "7DF07AC1",
+          "target": "2BECD464"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "CCE62C7E",
+          "name": "",
+          "source": "7DF07AC1",
+          "target": "26AEE3E4"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "A9B24768",
+          "name": "ReceiveAccepted",
+          "source": "2320F7A1",
+          "target": "296B5D4A"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "D3402333",
+          "name": "",
+          "source": "296B5D4A",
+          "target": "2B2DB833"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "2A242D59",
+          "name": "изменение только через Ledger",
+          "source": "2BECD464",
+          "target": "2B2DB833"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "19BE3A22",
+          "name": "confirm_move (address+SSCC)",
+          "source": "131F9254",
+          "target": "2B2DB833"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "C4040772",
+          "name": "approved → задание",
+          "source": "D3963F93",
+          "target": "131F9254"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "E6FBE309",
+          "name": "",
+          "source": "443834C3",
+          "target": "D3963F93"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "B69694C9",
+          "name": "reviewer",
+          "source": "CF68F473",
+          "target": "D3963F93"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "F111364A",
+          "name": "DispatchConfirmed",
+          "source": "16359784",
+          "target": "296B5D4A"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "C4FDF581",
+          "name": "",
+          "source": "2B2DB833",
+          "target": "67914D28"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "B1D08EC9",
+          "name": "",
+          "source": "D3963F93",
+          "target": "2B2DB833"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "EB905A40",
+          "name": "",
+          "source": "131F9254",
+          "target": "2BECD464"
+        },
+        {
+          "_type": "UMLClassDiagram",
+          "_id": "86B22008",
+          "name": "D4. Информационная модель (логическая ERD, ядро)",
+          "ownedViews": [
+            {
+              "_type": "UMLClassView",
+              "_id": "0AEBFBC9",
+              "model": "032B8F2E",
+              "left": 40,
+              "top": 260,
+              "width": 210,
+              "height": 105,
+              "subViews": []
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "AB91DA4B",
+              "model": "7DF07AC1",
+              "left": 480,
+              "top": 220,
+              "width": 260,
+              "height": 130,
+              "subViews": []
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "59A972A6",
+              "model": "26AEE3E4",
+              "left": 1100,
+              "top": 70,
+              "width": 180,
+              "height": 85,
+              "subViews": []
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "EC43BA26",
+              "model": "2BECD464",
+              "left": 900,
+              "top": 330,
+              "width": 250,
+              "height": 95,
+              "subViews": []
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "C0724166",
+              "model": "2320F7A1",
+              "left": 880,
+              "top": 170,
+              "width": 280,
+              "height": 95,
+              "subViews": []
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "F2CFE90D",
+              "model": "296B5D4A",
+              "left": 1320,
+              "top": 170,
+              "width": 300,
+              "height": 95,
+              "subViews": []
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "6093CB20",
+              "model": "2B2DB833",
+              "left": 1450,
+              "top": 340,
+              "width": 300,
+              "height": 110,
+              "subViews": []
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "3365E8DC",
+              "model": "131F9254",
+              "left": 880,
+              "top": 540,
+              "width": 300,
+              "height": 125,
+              "subViews": []
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "8944C21E",
+              "model": "D3963F93",
+              "left": 360,
+              "top": 560,
+              "width": 430,
+              "height": 135,
+              "subViews": []
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "531BCB78",
+              "model": "443834C3",
+              "left": 50,
+              "top": 500,
+              "width": 260,
+              "height": 100,
+              "subViews": []
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "797FA2A6",
+              "model": "CF68F473",
+              "left": 30,
+              "top": 660,
+              "width": 300,
+              "height": 95,
+              "subViews": []
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "135462B8",
+              "model": "16359784",
+              "left": 1060,
+              "top": 0,
+              "width": 330,
+              "height": 75,
+              "subViews": []
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "ADB095E0",
+              "model": "67914D28",
+              "left": 1550,
+              "top": 660,
+              "width": 260,
+              "height": 95,
+              "subViews": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "65FBFCA4",
+              "model": "DFAC3B10",
+              "tail": "0AEBFBC9",
+              "head": "AB91DA4B",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "337EEAEF",
+              "model": "690FA905",
+              "tail": "AB91DA4B",
+              "head": "EC43BA26",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "907AFC29",
+              "model": "CCE62C7E",
+              "tail": "AB91DA4B",
+              "head": "59A972A6",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "FC5009E2",
+              "model": "A9B24768",
+              "tail": "C0724166",
+              "head": "F2CFE90D",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "40E4A0FB",
+              "model": "D3402333",
+              "tail": "F2CFE90D",
+              "head": "6093CB20",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "9EC9732D",
+              "model": "2A242D59",
+              "tail": "EC43BA26",
+              "head": "6093CB20",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "01D72321",
+              "model": "19BE3A22",
+              "tail": "3365E8DC",
+              "head": "6093CB20",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "206574CB",
+              "model": "C4040772",
+              "tail": "8944C21E",
+              "head": "3365E8DC",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "A95A220B",
+              "model": "E6FBE309",
+              "tail": "531BCB78",
+              "head": "8944C21E",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "FAFD1178",
+              "model": "B69694C9",
+              "tail": "797FA2A6",
+              "head": "8944C21E",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "A4CDCC5F",
+              "model": "F111364A",
+              "tail": "135462B8",
+              "head": "F2CFE90D",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "939949C6",
+              "model": "C4FDF581",
+              "tail": "6093CB20",
+              "head": "ADB095E0",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "C95CCB21",
+              "model": "B1D08EC9",
+              "tail": "8944C21E",
+              "head": "6093CB20",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "D57D1089",
+              "model": "EB905A40",
+              "tail": "3365E8DC",
+              "head": "EC43BA26",
+              "lineStyle": 1,
+              "points": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "formatVersion": "1.0",
+  "id": "E1B8D432"
+}

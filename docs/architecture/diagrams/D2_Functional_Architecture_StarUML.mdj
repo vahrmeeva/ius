@@ -1,0 +1,879 @@
+{
+  "_type": "Project",
+  "_id": "EB18435F",
+  "name": "D2. Функциональная архитектура: элементы A01–A19 и их связь с процессами П1–П9",
+  "ownedElements": [
+    {
+      "_type": "UMLModel",
+      "_id": "02FFA60B",
+      "name": "Model",
+      "ownedElements": [
+        {
+          "_type": "UMLPackage",
+          "_id": "DF9E7EC4",
+          "name": "Каналы",
+          "ownedElements": []
+        },
+        {
+          "_type": "UMLPackage",
+          "_id": "4BD3CF24",
+          "name": "Прикладные модули (бизнес-логика)",
+          "ownedElements": []
+        },
+        {
+          "_type": "UMLPackage",
+          "_id": "76AC85F5",
+          "name": "Ядро доверия",
+          "ownedElements": []
+        },
+        {
+          "_type": "UMLPackage",
+          "_id": "84D72251",
+          "name": "Контур ИИ: «предлагает»",
+          "ownedElements": []
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "B9EB7499",
+          "name": "A01 Topology & MDM\\nП2, П7, П9",
+          "attributes": [],
+          "operations": []
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "E0D370B6",
+          "name": "A05 Shipping Control\\nП4",
+          "attributes": [],
+          "operations": []
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "81E060D6",
+          "name": "A12 Reporting\\nП9",
+          "attributes": [],
+          "operations": []
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "23E08410",
+          "name": "A06 Defect & Rework\\nП5",
+          "attributes": [],
+          "operations": []
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "669A66F2",
+          "name": "A04 Picking\\nП3",
+          "attributes": [],
+          "operations": []
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "48AF3E18",
+          "name": "A09 Docs & Print\\nП1, П7, П8",
+          "attributes": [],
+          "operations": []
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "B2DB5EAF",
+          "name": "A07 Inventory & Cycle Count\\nП6",
+          "attributes": [],
+          "operations": []
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "AD90198F",
+          "name": "A03 Putaway/Replenishment\\nП2",
+          "attributes": [],
+          "operations": []
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "8BFCF01B",
+          "name": "A08 Dock Planner\\nдетерминированный П7",
+          "attributes": [],
+          "operations": []
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "8D9E8FB0",
+          "name": "A16 Android ТСД\\nscan-first, offline\\nП1–П6",
+          "attributes": [],
+          "operations": []
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "4A904B95",
+          "name": "АРМ (web)\\nслотчик, диспетчер, оператор, руководитель\\nП2, П7–П9",
+          "attributes": [],
+          "operations": []
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "96356749",
+          "name": "A02 Inbound\\nП1",
+          "attributes": [],
+          "operations": []
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "8C7CF0AC",
+          "name": "A13 ERP/1C Integration\\nREST /api/v1, outbox",
+          "attributes": [],
+          "operations": []
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "FEB396C7",
+          "name": "A15 Audit, IAM & Secrets\\nроли, hash-журнал",
+          "attributes": [],
+          "operations": []
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "2C52FB08",
+          "name": "A17 Proposal Service\\nproposed / approved / rejected\\nhuman-gate (П3)",
+          "attributes": [],
+          "operations": []
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "9606B501",
+          "name": "A14 Inventory Ledger\\natomic + idempotent (П1)",
+          "attributes": [],
+          "operations": []
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "813A8C7D",
+          "name": "A10 AI-Certificate\\nП8",
+          "attributes": [],
+          "operations": []
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "ACFF3215",
+          "name": "A11 AI-Forecast\\nП2",
+          "attributes": [],
+          "operations": []
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "45C9B728",
+          "name": "A19 Агент пополнения\\nв harness, П12",
+          "attributes": [],
+          "operations": []
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "ABF3A8B8",
+          "name": "A18 MCP Gateway + Harness\\nallow-list, guardrails,\\nsandbox, журнал tool-calls",
+          "attributes": [],
+          "operations": []
+        },
+        {
+          "_type": "UMLNode",
+          "_id": "AB5CC6F0",
+          "name": "PostgreSQL\\n+ объектное хранилище сканов",
+          "attributes": [],
+          "operations": []
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "A74FECA3",
+          "name": "ТСД / scan-first",
+          "source": "8D9E8FB0",
+          "target": "669A66F2"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "34C87B83",
+          "name": "ТСД",
+          "source": "8D9E8FB0",
+          "target": "B2DB5EAF"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "02EFA432",
+          "name": "операции",
+          "source": "4A904B95",
+          "target": "AD90198F"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "780CB911",
+          "name": "планирование",
+          "source": "4A904B95",
+          "target": "8BFCF01B"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "C64BCD84",
+          "name": "топология / MDM",
+          "source": "B9EB7499",
+          "target": "9606B501"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "63EC9B85",
+          "name": "отгрузки",
+          "source": "E0D370B6",
+          "target": "8C7CF0AC"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "1291BE11",
+          "name": "отчёты",
+          "source": "81E060D6",
+          "target": "8C7CF0AC"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "16974512",
+          "name": "дефекты",
+          "source": "23E08410",
+          "target": "8C7CF0AC"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "1EFB862E",
+          "name": "резерв / списание",
+          "source": "669A66F2",
+          "target": "9606B501"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "E93E1F07",
+          "name": "документы",
+          "source": "48AF3E18",
+          "target": "9606B501"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "3EB2F985",
+          "name": "остатки",
+          "source": "B2DB5EAF",
+          "target": "9606B501"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "FF8567D4",
+          "name": "размещение",
+          "source": "AD90198F",
+          "target": "9606B501"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "1272794E",
+          "name": "план inbound",
+          "source": "8BFCF01B",
+          "target": "96356749"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "C1DFEBF9",
+          "name": "приёмка",
+          "source": "96356749",
+          "target": "9606B501"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "25BF36B7",
+          "name": "интеграция ERP/1C",
+          "source": "8C7CF0AC",
+          "target": "9606B501"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "A51FCE9F",
+          "name": "аудит",
+          "source": "9606B501",
+          "target": "FEB396C7"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "CDF21113",
+          "name": "approved → задание",
+          "source": "2C52FB08",
+          "target": "9606B501"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "4FA65B47",
+          "name": "proposal",
+          "source": "813A8C7D",
+          "target": "2C52FB08"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "5C67186F",
+          "name": "proposal",
+          "source": "ACFF3215",
+          "target": "2C52FB08"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "97110D5B",
+          "name": "tool calls",
+          "source": "45C9B728",
+          "target": "ABF3A8B8"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "06C82547",
+          "name": "create_proposal (MCP)",
+          "source": "ABF3A8B8",
+          "target": "2C52FB08"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "B52AA289",
+          "name": "состояние",
+          "source": "2C52FB08",
+          "target": "AB5CC6F0"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "AAAEE86C",
+          "name": "данные",
+          "source": "9606B501",
+          "target": "AB5CC6F0"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "8D66A976",
+          "name": "аудит / IAM",
+          "source": "FEB396C7",
+          "target": "AB5CC6F0"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "8B68F7C7",
+          "name": "канал",
+          "source": "8D9E8FB0",
+          "target": "8C7CF0AC"
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "C4AF6B76",
+          "name": "human review",
+          "source": "4A904B95",
+          "target": "2C52FB08"
+        },
+        {
+          "_type": "UMLClassDiagram",
+          "_id": "6DC99EB9",
+          "name": "D2. Функциональная архитектура: элементы A01–A19 и их связь с процессами П1–П9",
+          "ownedViews": [
+            {
+              "_type": "UMLPackageView",
+              "_id": "D01F1FD5",
+              "model": "DF9E7EC4",
+              "left": 1025,
+              "top": 20,
+              "width": 480,
+              "height": 130,
+              "subViews": []
+            },
+            {
+              "_type": "UMLPackageView",
+              "_id": "C518CAD9",
+              "model": "4BD3CF24",
+              "left": 15,
+              "top": 170,
+              "width": 1740,
+              "height": 150,
+              "subViews": []
+            },
+            {
+              "_type": "UMLPackageView",
+              "_id": "F4A73093",
+              "model": "76AC85F5",
+              "left": 1450,
+              "top": 335,
+              "width": 570,
+              "height": 310,
+              "subViews": []
+            },
+            {
+              "_type": "UMLPackageView",
+              "_id": "7211AF8D",
+              "model": "84D72251",
+              "left": 2020,
+              "top": 170,
+              "width": 600,
+              "height": 330,
+              "subViews": []
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "E4B9E224",
+              "model": "B9EB7499",
+              "left": 25,
+              "top": 210,
+              "width": 155,
+              "height": 65,
+              "subViews": [],
+              "containerView": "C518CAD9"
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "42623C94",
+              "model": "E0D370B6",
+              "left": 195,
+              "top": 210,
+              "width": 165,
+              "height": 65,
+              "subViews": [],
+              "containerView": "C518CAD9"
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "EE62C939",
+              "model": "81E060D6",
+              "left": 375,
+              "top": 210,
+              "width": 145,
+              "height": 65,
+              "subViews": [],
+              "containerView": "C518CAD9"
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "593DA91D",
+              "model": "23E08410",
+              "left": 540,
+              "top": 210,
+              "width": 170,
+              "height": 65,
+              "subViews": [],
+              "containerView": "C518CAD9"
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "3E9B3E9C",
+              "model": "669A66F2",
+              "left": 730,
+              "top": 210,
+              "width": 145,
+              "height": 65,
+              "subViews": [],
+              "containerView": "C518CAD9"
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "4AAE94CD",
+              "model": "48AF3E18",
+              "left": 895,
+              "top": 210,
+              "width": 165,
+              "height": 65,
+              "subViews": [],
+              "containerView": "C518CAD9"
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "B936D7A0",
+              "model": "B2DB5EAF",
+              "left": 1080,
+              "top": 210,
+              "width": 210,
+              "height": 65,
+              "subViews": [],
+              "containerView": "C518CAD9"
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "28C0A3ED",
+              "model": "AD90198F",
+              "left": 1310,
+              "top": 210,
+              "width": 210,
+              "height": 65,
+              "subViews": [],
+              "containerView": "C518CAD9"
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "C61980A6",
+              "model": "8BFCF01B",
+              "left": 1540,
+              "top": 210,
+              "width": 210,
+              "height": 65,
+              "subViews": [],
+              "containerView": "C518CAD9"
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "F8D741D4",
+              "model": "8D9E8FB0",
+              "left": 1050,
+              "top": 40,
+              "width": 190,
+              "height": 90,
+              "subViews": [],
+              "containerView": "D01F1FD5"
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "3F4FEB76",
+              "model": "4A904B95",
+              "left": 1270,
+              "top": 40,
+              "width": 220,
+              "height": 90,
+              "subViews": [],
+              "containerView": "D01F1FD5"
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "96E46DFB",
+              "model": "96356749",
+              "left": 1210,
+              "top": 365,
+              "width": 150,
+              "height": 75,
+              "subViews": [],
+              "containerView": "C518CAD9"
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "BC606993",
+              "model": "8C7CF0AC",
+              "left": 500,
+              "top": 570,
+              "width": 230,
+              "height": 90,
+              "subViews": []
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "050EC413",
+              "model": "FEB396C7",
+              "left": 1480,
+              "top": 365,
+              "width": 230,
+              "height": 90,
+              "subViews": [],
+              "containerView": "F4A73093"
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "2F47FCEA",
+              "model": "2C52FB08",
+              "left": 1740,
+              "top": 365,
+              "width": 250,
+              "height": 95,
+              "subViews": [],
+              "containerView": "F4A73093"
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "04DE00F7",
+              "model": "9606B501",
+              "left": 1480,
+              "top": 510,
+              "width": 230,
+              "height": 90,
+              "subViews": [],
+              "containerView": "F4A73093"
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "3199DB1B",
+              "model": "813A8C7D",
+              "left": 2040,
+              "top": 210,
+              "width": 160,
+              "height": 70,
+              "subViews": [],
+              "containerView": "7211AF8D"
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "A9C7BD14",
+              "model": "ACFF3215",
+              "left": 2220,
+              "top": 210,
+              "width": 160,
+              "height": 70,
+              "subViews": [],
+              "containerView": "7211AF8D"
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "4E5A2552",
+              "model": "45C9B728",
+              "left": 2400,
+              "top": 210,
+              "width": 190,
+              "height": 70,
+              "subViews": [],
+              "containerView": "7211AF8D"
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "F6786E35",
+              "model": "ABF3A8B8",
+              "left": 2260,
+              "top": 365,
+              "width": 270,
+              "height": 100,
+              "subViews": [],
+              "containerView": "7211AF8D"
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "61726242",
+              "model": "AB5CC6F0",
+              "left": 1730,
+              "top": 700,
+              "width": 270,
+              "height": 90,
+              "subViews": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "FA9F1005",
+              "model": "A74FECA3",
+              "tail": "F8D741D4",
+              "head": "3E9B3E9C",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "028C4528",
+              "model": "34C87B83",
+              "tail": "F8D741D4",
+              "head": "B936D7A0",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "A71BD476",
+              "model": "02EFA432",
+              "tail": "3F4FEB76",
+              "head": "28C0A3ED",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "6A1C9D85",
+              "model": "780CB911",
+              "tail": "3F4FEB76",
+              "head": "C61980A6",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "0A44A5EC",
+              "model": "C64BCD84",
+              "tail": "E4B9E224",
+              "head": "04DE00F7",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "EF3C3D30",
+              "model": "63EC9B85",
+              "tail": "42623C94",
+              "head": "BC606993",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "8B4A3AC9",
+              "model": "1291BE11",
+              "tail": "EE62C939",
+              "head": "BC606993",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "D523DBD8",
+              "model": "16974512",
+              "tail": "593DA91D",
+              "head": "BC606993",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "A739C6D3",
+              "model": "1EFB862E",
+              "tail": "3E9B3E9C",
+              "head": "04DE00F7",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "14BE43C8",
+              "model": "E93E1F07",
+              "tail": "4AAE94CD",
+              "head": "04DE00F7",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "935371D7",
+              "model": "3EB2F985",
+              "tail": "B936D7A0",
+              "head": "04DE00F7",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "32D8E5D5",
+              "model": "FF8567D4",
+              "tail": "28C0A3ED",
+              "head": "04DE00F7",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "91129571",
+              "model": "1272794E",
+              "tail": "C61980A6",
+              "head": "96E46DFB",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "F33F1E32",
+              "model": "C1DFEBF9",
+              "tail": "96E46DFB",
+              "head": "04DE00F7",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "02E764F4",
+              "model": "25BF36B7",
+              "tail": "BC606993",
+              "head": "04DE00F7",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "1DA4AD8B",
+              "model": "A51FCE9F",
+              "tail": "04DE00F7",
+              "head": "050EC413",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "4FCD139C",
+              "model": "CDF21113",
+              "tail": "2F47FCEA",
+              "head": "04DE00F7",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "320E3D5E",
+              "model": "4FA65B47",
+              "tail": "3199DB1B",
+              "head": "2F47FCEA",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "DFB62F09",
+              "model": "5C67186F",
+              "tail": "A9C7BD14",
+              "head": "2F47FCEA",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "BDB57259",
+              "model": "97110D5B",
+              "tail": "4E5A2552",
+              "head": "F6786E35",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "C2FAC83D",
+              "model": "06C82547",
+              "tail": "F6786E35",
+              "head": "2F47FCEA",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "484F8A29",
+              "model": "B52AA289",
+              "tail": "2F47FCEA",
+              "head": "61726242",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "E6D02A51",
+              "model": "AAAEE86C",
+              "tail": "04DE00F7",
+              "head": "61726242",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "EE1AEA2F",
+              "model": "8D66A976",
+              "tail": "050EC413",
+              "head": "61726242",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "0823ADE1",
+              "model": "8B68F7C7",
+              "tail": "F8D741D4",
+              "head": "BC606993",
+              "lineStyle": 1,
+              "points": []
+            },
+            {
+              "_type": "UMLDependencyView",
+              "_id": "AA4157E7",
+              "model": "C4AF6B76",
+              "tail": "3F4FEB76",
+              "head": "2F47FCEA",
+              "lineStyle": 1,
+              "points": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "formatVersion": "1.0",
+  "id": "022E63E8"
+}

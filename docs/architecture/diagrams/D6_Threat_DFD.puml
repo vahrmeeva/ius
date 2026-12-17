@@ -1,0 +1,36 @@
+@startuml D6_Threat_DFD
+title D6. DFD для threat modeling: потоки, границы доверия TB1–TB5, номера угроз Tn
+left to right direction
+skinparam componentStyle rectangle
+skinparam packageStyle rectangle
+skinparam linetype ortho
+rectangle "Внешние источники\nERP/1C, поставщики,\nсканы сертификатов" as External
+package "TB3: ядро WMS" #FFF6DF {
+  rectangle "Ledger" as Ledger
+  database "PostgreSQL" as PG
+  rectangle "Proposal Service" as Proposal
+  Ledger --> PG : запись / чтение
+  Proposal --> Ledger : скан адрес + SSCC
+}
+package "TB2: MCP-серверы (sandbox)" #EAF1FB {
+  rectangle "MCP-серверы\ninventory / proposals / audit" as MCP
+}
+package "TB4: рабочие места" #EAF4EA {
+  rectangle "ТСД" as TSD
+  rectangle "АРМ слотчика" as ARM
+}
+package "TB1: контур агента (модель недоверенная)" #F1EBFA {
+  rectangle "LLM / Brain" as Brain
+  rectangle "Harness" as Harness
+  Brain --> Harness : контекст
+  Harness --> Brain : T3 вредный tool-call\nT4 избыточные права
+}
+External -[#B33A3A]-> PG : T1 косвенная инъекция в данных\n(sku_note, текст скана)
+PG --> MCP : чтение (T1, T9)
+Proposal --> MCP : create_proposal
+Proposal --> TSD : задание
+ARM --> Proposal : approve (T8 подмена роли)
+TSD --> Proposal : T6 вводящее в заблуждение обоснование\nT7 усталость утверждающего
+MCP -[#B33A3A]-> Harness : T2 отравленный ответ /\nописание инструмента
+Harness -[#B33A3A]-> MCP : T10 DoS / «кошелёк»:\nциклы, токены
+@enduml

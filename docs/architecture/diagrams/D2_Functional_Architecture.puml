@@ -1,0 +1,62 @@
+@startuml D2_Functional_Architecture
+title D2. Функциональная архитектура: элементы A01–A19 и их связь с процессами П1–П9
+left to right direction
+skinparam componentStyle rectangle
+skinparam packageStyle rectangle
+skinparam linetype ortho
+package "Каналы" #EAF1FB {
+  component "A16 Android ТСД\nscan-first, offline\nП1–П6" as A16
+  component "АРМ (web)\nслотчик, диспетчер,\nоператор, руководитель\nП2, П7–П9" as ARM
+}
+package "Прикладные модули (бизнес-логика)" #EAF4EA {
+  component "A01 Topology & MDM\nП2, П7, П9" as A01
+  component "A02 Inbound\nП1" as A02
+  component "A03 Putaway/Replenishment\nП2" as A03
+  component "A04 Picking\nП3" as A04
+  component "A05 Shipping Control\nП4" as A05
+  component "A06 Defect & Rework\nП5" as A06
+  component "A07 Inventory & Cycle Count\nП6" as A07
+  component "A08 Dock Planner\nдетерминированный П7" as A08
+  component "A09 Docs & Print\nП1, П7, П8" as A09
+  component "A12 Reporting\nП9" as A12
+  component "A13 ERP/1C Integration\nREST /api/v1, outbox" as A13
+}
+package "Ядро доверия" #FFF6DF {
+  component "A14 Inventory Ledger\natomic + idempotent (П1)" as A14
+  component "A15 Audit, IAM & Secrets\nроли, hash-журнал" as A15
+  component "A17 Proposal Service\nproposed / approved / rejected\nhuman-gate (П3)" as A17
+}
+package "Контур ИИ: «предлагает»" #F1EBFA {
+  component "A10 AI-Certificate\nП8" as A10
+  component "A11 AI-Forecast\nП2" as A11
+  component "A18 MCP Gateway + Harness\nallow-list, guardrails,\nsandbox, журнал tool-calls" as A18
+  component "A19 Агент пополнения\n(в harness) П12" as A19
+}
+database "PostgreSQL\n(+ объектное хранилище сканов)" as DB
+A16 --> A04
+A16 --> A07
+ARM --> A03
+ARM --> A08
+A01 --> A14
+A05 --> A13
+A12 --> A13
+A06 --> A13
+A04 --> A14
+A09 --> A14
+A07 --> A14
+A03 --> A14
+A08 --> A02
+A02 --> A14
+A13 --> A14
+A14 --> A15 : аудит
+A17 --> A14 : approved -> задание
+A10 ..> A17 : proposal
+A11 ..> A17 : proposal
+A19 --> A18 : tool calls
+A18 ..> A17 : create_proposal (MCP)
+A17 --> DB
+A14 --> DB
+A15 --> DB
+A16 --> A13
+ARM --> A17 : human review
+@enduml

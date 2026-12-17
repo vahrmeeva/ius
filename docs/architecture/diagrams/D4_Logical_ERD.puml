@@ -1,0 +1,125 @@
+@startuml D4_Logical_ERD
+title D4. Информационная модель (логическая ERD, ядро)
+hide methods
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+entity "SKU" as SKU {
+  * sku_id : PK
+  --
+  name
+  barcode
+  zone
+  shelf_life_days
+  note : недоверенное
+}
+entity "Cell" as Cell {
+  * address : PK (X-XX-XX)
+  --
+  aisle, row, slot
+  tier, place
+  kind : picking
+  storage_zone
+  sku_id : для picking
+  min_level, max_level
+}
+entity "Pallet" as Pallet {
+  * sscc : PK
+  --
+  cell
+  sku_id
+  expiry
+  qty
+}
+entity "StockBalance" as StockBalance {
+  * cell : PK
+  * sku_id : PK
+  * expiry : PK
+  --
+  qty >= 0
+  Δ меняет только Ledger
+}
+entity "Receipt / ReceiptLine" as Receipt {
+  ordered_qty
+  received_qty
+  expiry, lot
+  supplier_order_id
+  TTH
+}
+entity "Act" as Act {
+  type : acceptance / discrepancy
+  return / writeoff
+  actor_id
+  status
+  reason
+}
+entity "LedgerEntry" as LedgerEntry {
+  * operation_id : PK
+  --
+  op_type
+  actor_id, device_id
+  payload_hash
+  before/after_state
+  created_at
+}
+entity "Task" as Task {
+  * id : PK
+  --
+  type
+  source_cell, dest_cell
+  sku_id, expiry, sscc, qty
+  status : open -> assigned
+  in_progress -> completed
+}
+entity "Proposal" as Proposal {
+  * id : PK
+  --
+  type, source, agent
+  ai_minmax: run_id, model_version
+  payload, rationale, confidence
+  status: proposed / approved / rejected
+  reviewer_id, reviewed_at
+  rejection_reason, task_id
+}
+entity "Certificate" as Certificate {
+  scan_uri
+  recognized_fields
+  candidates, confidence
+  model_version, status
+}
+entity "User / Role / Right" as UserRole {
+  * user_id
+  --
+  role
+  rights: proposals.review
+  move.confirm
+  move.manual_entry
+}
+entity "CustomerOrder / ShipmentDocument" as Order {
+  ERP order_id
+  vehicle_id
+  shipping_window
+  status
+}
+entity "AuditEvent" as AuditEvent {
+  * id : PK
+  --
+  ts, actor, event
+  details, prev_hash, hash
+  append-only, >= 3 лет
+}
+SKU "1" -- "0..*" Cell
+Cell "1" -- "0..*" Pallet
+Cell "1" -- "0..*" StockBalance
+SKU "1" -- "0..*" StockBalance
+Receipt --> Act : ReceiveAccepted
+Act --> LedgerEntry
+StockBalance ..> LedgerEntry : изменение только через Ledger
+Task --> LedgerEntry : confirm_move (address + SSCC)
+Proposal --> Task : approved -> задание
+Certificate --> Proposal
+UserRole --> Proposal : reviewer
+Order --> Act : DispatchConfirmed
+LedgerEntry ..> AuditEvent
+Proposal ..> LedgerEntry
+Task --> StockBalance
+@enduml

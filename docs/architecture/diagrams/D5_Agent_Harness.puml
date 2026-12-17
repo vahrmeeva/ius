@@ -1,0 +1,45 @@
+@startuml D5_Agent_Harness
+title D5. Harness агента дополнения: рубежи защиты и границы доверия
+left to right direction
+skinparam componentStyle rectangle
+skinparam packageStyle rectangle
+skinparam linetype ortho
+package "НЕДОВЕРЕННО: модель и данные" #FCE8E8 {
+  rectangle "Данные из НСИ/ERP/сканов\n(sku_note...) — могут нести инъекцию" as Data
+  rectangle "LLM / планировщик\n(Brain)" as Brain
+  Data --> Brain : данные
+}
+package "ДОВЕРЕННО: Harness (код, вне модели)" #EAF4EA {
+  rectangle "1. Allow-list ролей\n(manifest)" as Allow
+  rectangle "2. Схема аргументов\n+ бюджеты + loop-detector" as Args
+  rectangle "3. Capability-token\n(HMAC, run_id, ttl 5 мин)" as Token
+  rectangle "4. Sanitize результата:\nметка «недоверенные данные»,\nлимит размера" as Sanitize
+  rectangle "5. Проверка финального\nвывода (schema) и сверка\nсамоотчёта с журналом" as Final
+  rectangle "Журнал tool-calls\n(JSONL, hash-цепочка)" as Journal
+  rectangle "Резерв min/max (P4)" as Reserve
+  Brain --> Allow : tool-call
+  Brain --> Sanitize : данные
+  Allow --> Args
+  Args --> Token
+  Args --> Reserve : нарушение / отказ
+  Sanitize --> Final : final
+  Final --> Journal : результат
+}
+package "SANDBOX: процесс на сервере\nPython -I, чистое env, лимит;\nprod: контейнер --network none" #EAF1FB {
+  database "wms-inventory\nБД: только чтение" as Inventory
+  database "wms-proposals\nБД: INSERT proposals + audit" as ProposalsDB
+  database "wms-audit\nтолько чтение" as AuditDB
+  Token --> Inventory
+  Token --> ProposalsDB
+  Token --> AuditDB
+}
+package "Ядро WMS" #FFF6DF {
+  rectangle "A17 Proposal Service\n(status = proposed)" as A17
+  actor "Человек\n(право proposals.review)" as Human
+  rectangle "A14 Ledger\n(недоступен агенту)" as Ledger
+  ProposalsDB --> A17 : proposed
+  A17 --> Human : экран подтверждения
+  Human --> Ledger : approve -> задание -> скан ТСД -> проводка
+}
+Data ..> Inventory : недоверенные данные
+@enduml

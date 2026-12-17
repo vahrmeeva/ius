@@ -1,0 +1,42 @@
+@startuml D1_Context_WMS_RC
+title D1. Контекст ИУС WMS-RC и информационные потоки (SoR — система-источник истины)
+left to right direction
+skinparam componentStyle rectangle
+skinparam packageStyle rectangle
+skinparam linetype ortho
+package "Роли (оргструктура, этап 1)" {
+  actor "Наборщик" as Picker
+  actor "Кладовщик /\nконтролёр" as Warehouse
+  actor "Водитель\nпогрузчика" as Driver
+  actor "Диспетчер" as Dispatcher
+  actor "Слотчик" as Slotter
+  actor "Оператор\n(сертификаты)" as Operator
+  actor "Администратор /\nруководитель" as Admin
+}
+package "Периферия склада" {
+  component "ТСД Android\n(offline-очередь ≤500)" as TSD
+  component "Сканеры\nдокументов" as Scanner
+  component "АРМ (браузер)" as ARM
+  component "Принтеры ZPL\n(SSCC, этикетки)" as Printer
+  component "Агент пополнения\n(harness + MCP)\nтолько предложения" as Agent
+}
+component "WMS-RC\n(модульный монолит + Ledger)\nSoR: остатки по ячейкам,\nзадания, предложения, аудит" as WMS #DDF0DD
+database "ERP / 1C\nSoR: заказы, НСИ, клиенты,\nфинансовые документы" as ERP #FFF2C9
+component "ИИ-сервисы\n(Certificate, Forecast)\nтолько предложения" as AI #EDE3FA
+Picker --> TSD
+Warehouse --> TSD
+Driver --> TSD
+Dispatcher --> ARM
+Slotter --> ARM
+Operator --> ARM
+Admin --> ARM
+TSD --> WMS : Wi-Fi, TLS: сканы, операции\n(Idempotency-Key)
+Scanner --> WMS : сканы
+ARM --> WMS : HTTPS: решения человека
+WMS --> ERP : REST /api/v1: акты, отгрузки,\nсписания (outbox)
+ERP --> WMS : REST /api/v1: заказы, НСИ\n(OAuth2, scopes)
+WMS --> AI : чтение данных
+AI ..> WMS : Proposal (proposed)
+Agent ..> WMS : MCP: read + create proposal
+WMS --> Printer : ZPL
+@enduml

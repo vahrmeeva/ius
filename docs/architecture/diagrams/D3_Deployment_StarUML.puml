@@ -1,0 +1,57 @@
+@startuml D3_Deployment
+left to right direction
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultTextAlignment center
+skinparam linetype ortho
+
+package "Зона склада (VLAN-WH)\nWi-Fi 802.11ac, покрытие 100%" as WH {
+  node "АРМ: браузер\n(слотчик, диспетчер, оператор, руководитель)" as ARM
+  node "ТСД Android ×100–140\n(морозостойкие для низкого холода)\nKotlin + Room, offline ≤500" as TSD
+  node "Сканеры документов" as SCAN
+  node "Принтеры ZPL ×N" as PRN
+}
+package "DMZ / Приложения (VLAN-APP)" as APP {
+  node "Reporting worker\n(отчёты, пакет 2000 накладных)" as REP
+  node "Reverse proxy / LB (nginx)\nTLS 1.2+, mTLS для ERP" as PROXY
+  node "WMS app-node 2\n(active-active, rolling update)" as W2
+  node "WMS app-node 1\nPython/FastAPI, модули A01–A17" as W1
+}
+package "Зона данных (VLAN-DATA)" as DATA {
+  node "ERP / 1C (внешняя)" as ERP
+  database "PostgreSQL primary\n(Ledger, proposals, audit)" as PG
+  database "Объектное хранилище\n(сканы, акты; MinIO)" as OBJ
+  database "PostgreSQL standby\n(streaming replication)" as STBY
+  database "Архив WAL + бэкап\n(pgBackRest): RPO ≤15 мин" as BAK
+}
+package "Эксплуатация (VLAN-OPS)" as OPS {
+  node "Хранилище секретов\n(OpenBao/Vault)" as VAULT
+  node "Prometheus + Grafana + Loki\nметрики latency/cost/drift/sync" as MON
+}
+package "Зона ИИ / агентов (VLAN-AI)\negress закрыт" as AI {
+  node "AI-Certificate / AI-Forecast\n(CPU-узел, при необходимости GPU)" as CERT
+  node "MCP Gateway + Agent Harness\n(контейнеры, rootless,\n--network none для MCP-серверов)" as MCP
+  node "MCP-серверы: inventory (RO),\nproposals (insert-only), audit (RO)" as MCPS
+}
+ARM --> PROXY : HTTPS
+TSD --> PROXY : HTTPS
+SCAN --> PROXY
+REP --> PROXY
+PROXY --> W1
+PROXY --> W2
+W1 --> PG : REST /api/v1 (OAuth2)
+W2 --> PG : REST /api/v1 (OAuth2)
+W1 --> OBJ
+PG --> STBY : sync repl.
+PG --> BAK : WAL archive
+W1 --> ERP : чтение / интеграция
+W2 --> ERP : чтение / интеграция
+W1 --> VAULT : секреты
+W1 --> MON : метрики
+MCP --> CERT
+MCP --> MCPS : stdio / локальный сокет
+MCPS ..> PG : ограниченная роль БД
+W1 ..> MCP : proposal API (mTLS)
+MCP ..> W1 : proposal
+W1 ..> PRN : ZPL/9100 (через принт-сервер)
+@enduml
