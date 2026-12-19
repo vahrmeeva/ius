@@ -2,7 +2,10 @@ import os,sys,pickle
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
 from openpyxl import load_workbook
 from calc import *
-a=pickle.load(open(os.path.join(HERE,'_build','addr2.pkl'),'rb')); IR=a['IR']; ER=a['ER']; BE=a['BE']; PL=a['PL']; G=a['G']
+PKL=os.path.join(HERE,'_build','addr2.pkl')
+if not os.path.exists(PKL):
+    import subprocess; subprocess.check_call([sys.executable,os.path.join(HERE,'build_xlsx.py')],stdout=subprocess.DEVNULL)
+a=pickle.load(open(PKL,'rb')); IR=a['IR']; ER=a['ER']; BE=a['BE']; PL=a['PL']; G=a['G']
 wb=load_workbook(sys.argv[1] if len(sys.argv)>1 else os.path.join(HERE,'..','teo-model.xlsx'),data_only=True)
 wi=wb['Итоги']; bad=0; n=0
 def chk(label,x,y,tol=1e-6):
