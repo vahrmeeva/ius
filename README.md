@@ -21,3 +21,7 @@ docs/traceability-stage2.md        # ЭТАП 2: матрица AR → моде�
 ## Этап 2
 
 Индекс и соответствие заданию: `docs/architecture/README.md`. Запуск прототипа (50 тестов): `cd prototype && python3 -m unittest discover -s tests -v && python3 demo.py`.
+
+## Этап 3
+
+ТЭО: `docs/economics/README.md` (метод оценки, TCO, сценарии, SLO/SLI, план эксплуатации, карта рисков NIST AI RMF); модель `docs/economics/teo-model.xlsx`; спецификация `specs/003-economic-case/`.
