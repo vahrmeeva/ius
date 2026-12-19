@@ -1,3 +1,4 @@
 prototype/data/*
 __pycache__/
 *.pyc
+docs/economics/model/_build/
